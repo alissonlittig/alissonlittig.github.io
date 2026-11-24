@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Central de Operações: validação de dados, auditoria e relatório semanal · Alisson Littig</title>
+<meta name="description" content="Painel de operações com dados fictícios: 10 regras de validação no navegador, log de auditoria com hash e relatório semanal pronto.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="canonical" href="https://alissonlittig.github.io/projetos/central-de-operacoes/">
+<meta property="og:url" content="https://alissonlittig.github.io/projetos/central-de-operacoes/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Central de Operações · Alisson Littig">
+<meta property="og:description" content="Validação de dados, auditoria automática e relatório semanal, com dados fictícios.">
+<meta property="og:image" content="https://alissonlittig.github.io/assets/og.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#painel"><span lang="pt">Pular para o painel</span><span lang="en">Skip to the dashboard</span></a>
+<header class="top">
+  <a class="back" href="../../index.html#dashboards"><span lang="pt">← Portfólio</span><span lang="en">← Portfolio</span></a>
+  <div class="lg" role="group" aria-label="Idioma / Language"><button type="button" data-l="pt" aria-pressed="true">PT</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+</header>
+
+<main id="painel" class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span lang="pt">Operações · dados fictícios</span><span lang="en">Operations · fictional data</span></p>
+    <h1><span lang="pt">Central de Operações</span><span lang="en">Operations Control</span></h1>
+    <p class="lede"><span lang="pt">Toda segunda de manhã, o arquivo de pedidos da semana passa por 10 regras antes de virar relatório. O que quebra aparece com o motivo, o conserto e o número do pedido. Abaixo, 4 semanas de uma loja inventada, a semana 46 com uma importação quebrada de propósito.</span><span lang="en">Every Monday morning the week's order file goes through 10 rules before it becomes a report. What breaks shows up with the reason, the fix and the order number. Below, 4 weeks of an invented shop, with week 46 carrying a deliberately broken import.</span></p>
+  </section>
+
+  <div class="weeks" role="tablist" aria-label="Semana" id="weeks"></div>
+
+  <section class="kpis" id="kpis" aria-live="polite"></section>
+
+  <div class="cols">
+    <section class="card" aria-labelledby="h-regras">
+      <h2 id="h-regras"><b>1</b><span lang="pt">Validação: 10 regras</span><span lang="en">Validation: 10 rules</span></h2>
+      <div id="regras" class="regras"></div>
+    </section>
+    <div class="side">
+      <section class="card" aria-labelledby="h-trend">
+        <h2 id="h-trend"><b>2</b><span lang="pt">Tendência do score</span><span lang="en">Score trend</span></h2>
+        <div id="trend"></div>
+      </section>
+      <section class="card" aria-labelledby="h-log">
+        <h2 id="h-log"><b>3</b><span lang="pt">Log de auditoria</span><span lang="en">Audit log</span></h2>
+        <div id="log" class="logbox"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="card" id="relatorio-card" aria-labelledby="h-rel">
+    <h2 id="h-rel"><b>4</b><span lang="pt">Relatório semanal</span><span lang="en">Weekly report</span></h2>
+    <div class="acts">
+      <button type="button" class="btn" id="b-copy"><span lang="pt">Copiar texto</span><span lang="en">Copy text</span></button>
+      <button type="button" class="btn" id="b-dl"><span lang="pt">Baixar .md</span><span lang="en">Download .md</span></button>
+      <button type="button" class="btn" id="b-print"><span lang="pt">Imprimir / PDF</span><span lang="en">Print / PDF</span></button>
+      <span id="msg" class="msg" role="status"></span>
+    </div>
+    <pre id="relatorio" tabindex="0" aria-label="Relatório semanal" data-en-aria="Weekly report"></pre>
+  </section>
+
+  <section class="card" aria-labelledby="h-csv">
+    <h2 id="h-csv"><b>5</b><span lang="pt">Auditar o seu próprio CSV</span><span lang="en">Audit your own CSV</span></h2>
+    <p class="mut"><span lang="pt">Cole um CSV com as colunas abaixo (ou baixe o exemplo da semana escolhida, estrague uma linha e cole de volta). Nada sai do seu navegador.</span><span lang="en">Paste a CSV with the columns below (or download the example for the chosen week, break a row and paste it back). Nothing leaves your browser.</span></p>
+    <p class="mono small" id="colunas"></p>
+    <label class="sr" for="csv"><span lang="pt">CSV de pedidos</span><span lang="en">Orders CSV</span></label>
+    <textarea id="csv" rows="6" spellcheck="false" placeholder="id,criado,cliente,cidade,uf,canal,status,itens,subtotal,frete,total,enviado_em,entregue_em,prazo_dias"></textarea>
+    <div class="acts">
+      <button type="button" class="btn pri" id="b-run"><span lang="pt">Auditar este CSV</span><span lang="en">Audit this CSV</span></button>
+      <button type="button" class="btn" id="b-ex"><span lang="pt">Baixar CSV da semana</span><span lang="en">Download the week CSV</span></button>
+      <button type="button" class="btn" id="b-fill"><span lang="pt">Preencher com a semana</span><span lang="en">Fill with the week</span></button>
+    </div>
+  </section>
+
+  <section class="card notes" aria-labelledby="h-lim">
+    <h2 id="h-lim"><span lang="pt">Limites, ditos de uma vez</span><span lang="en">Limits, stated once</span></h2>
+    <ul>
+      <li><span lang="pt">Os pedidos são inventados e os defeitos foram injetados por mim com uma semente fixa. Por isso as regras acham o que eu plantei: isso testa se a regra funciona, não o quanto ela acharia num sistema real.</span><span lang="en">The orders are invented and I injected the defects with a fixed seed. So the rules find what I planted: that tests whether a rule works, not how much it would catch in a real system.</span></li>
+      <li><span lang="pt">Em dado real eu começaria medindo 4 semanas sem bloquear nada, para calibrar a meta (aqui 90) e o corte de retenção (aqui 85) com o que a operação aceita.</span><span lang="en">With real data I would first measure 4 weeks without blocking anything, to calibrate the target (90 here) and the hold cut-off (85 here) with what the operation accepts.</span></li>
+      <li><span lang="pt">A regra do valor atípico só avisa (peso baixo): quem decide se é venda grande ou vírgula errada é uma pessoa.</span><span lang="en">The outlier rule only warns (low weight): a person decides whether it is a big sale or a wrong decimal.</span></li>
+      <li><span lang="pt">Score = 100 menos a perda ponderada por registro (alta 1, média 0,5, baixa 0,2; vale a pior regra do registro). Código aberto neste repositório: rules.js e test.js (14 testes).</span><span lang="en">Score = 100 minus the weighted loss per record (high 1, medium 0.5, low 0.2; the worst rule of a record counts). Open source in this repository: rules.js and test.js (14 tests).</span></li>
+    </ul>
+  </section>
+</main>
+<script src="rules.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

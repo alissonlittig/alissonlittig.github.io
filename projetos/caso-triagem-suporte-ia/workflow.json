@@ -1,0 +1,319 @@
+{
+  "name": "Triagem de suporte com IA e revisao humana",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "triagem-ticket",
+        "options": {}
+      },
+      "id": "webhook-novo-ticket",
+      "name": "Webhook: novo ticket",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        200
+      ],
+      "notes": "Recebe {id, texto, canal}. Sem credenciais.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $json.body || $json;\nreturn [{ json: { ticket_id: String(b.id || '').trim(), texto: String(b.texto || '').slice(0, 2000), canal: b.canal || 'email' } }];"
+      },
+      "id": "normalizar",
+      "name": "Normalizar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.LLM_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $env.LLM_MODEL, temperature: 0, response_format: { type: \"json_object\" }, messages: [{ role: \"user\", content: \"Voce classifica tickets de suporte. Responda SO um JSON: {\\\"categoria\\\": cobranca|acesso|entrega|duvida|cancelamento|elogio, \\\"urgencia\\\": normal|critica, \\\"confianca\\\": 0 a 1, \\\"resumo\\\": \\\"1 frase\\\"}. Urgencia critica = sistema fora do ar ou prazo legal hoje. Ticket: \" + $json.texto }] }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "llm-classificar-json-",
+      "name": "LLM: classificar (JSON)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ],
+      "notes": "Endereco e modelo vem de variaveis de ambiente. Troque por qualquer API compativel.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const LIMIAR = Number($env.LIMIAR_CONFIANCA || 0.75);\nconst SENSIVEIS = ['cobranca', 'acesso', 'cancelamento'];\nlet t;\ntry { t = JSON.parse($json.choices?.[0]?.message?.content ?? $json.resposta); } catch (e) { t = {}; }\nconst validas = ['cobranca', 'acesso', 'entrega', 'duvida', 'cancelamento', 'elogio'];\nif (!validas.includes(t.categoria)) { t = { categoria: 'desconhecida', urgencia: 'normal', confianca: 0 }; }\nlet rota = 'rascunho';\nif (t.urgencia === 'critica') rota = 'escalar';\nelse if (SENSIVEIS.includes(t.categoria)) rota = 'revisao';\nelse if (!(t.confianca >= LIMIAR)) rota = 'revisao';\nreturn [{ json: { ...$('Normalizar').item.json, ...t, rota, limiar: LIMIAR, em: new Date().toISOString() } }];"
+      },
+      "id": "validar-e-rotear",
+      "name": "Validar e rotear",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        200
+      ],
+      "notes": "Saida invalida do modelo vira revisao humana, nunca erro silencioso.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.rota }}",
+                    "rightValue": "escalar",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "escalar"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.rota }}",
+                    "rightValue": "revisao",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "revisao"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.rota }}",
+                    "rightValue": "rascunho",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "rascunho"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "switch-rota",
+      "name": "Switch: rota",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        880,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.ALERTA_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: \"Ticket critico \" + $json.ticket_id + \": \" + $json.resumo }) }}"
+      },
+      "id": "escalar-alerta-ao-plantao",
+      "name": "Escalar: alerta ao plantao",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        60
+      ],
+      "notes": "Substitua pelo canal do plantao.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {},
+      "id": "fila-humana-classificar-e-responder",
+      "name": "Fila humana: classificar e responder",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        200
+      ],
+      "notes": "Cria a tarefa para uma pessoa com a sugestao do modelo.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {},
+      "id": "rascunho-para-aprovacao",
+      "name": "Rascunho para aprovacao",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        340
+      ],
+      "notes": "Gera o rascunho; a pessoa aprova, edita ou descarta. A IA nao envia.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {},
+      "id": "registrar-no-log",
+      "name": "Registrar no log",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1360,
+        200
+      ],
+      "notes": "Uma linha por ticket: id, categoria, confianca, rota, limiar, hora. Base da auditoria semanal.",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Webhook: novo ticket": {
+      "main": [
+        [
+          {
+            "node": "Normalizar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar": {
+      "main": [
+        [
+          {
+            "node": "LLM: classificar (JSON)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM: classificar (JSON)": {
+      "main": [
+        [
+          {
+            "node": "Validar e rotear",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar e rotear": {
+      "main": [
+        [
+          {
+            "node": "Switch: rota",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch: rota": {
+      "main": [
+        [
+          {
+            "node": "Escalar: alerta ao plantao",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fila humana: classificar e responder",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Rascunho para aprovacao",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Escalar: alerta ao plantao": {
+      "main": [
+        [
+          {
+            "node": "Registrar no log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fila humana: classificar e responder": {
+      "main": [
+        [
+          {
+            "node": "Registrar no log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rascunho para aprovacao": {
+      "main": [
+        [
+          {
+            "node": "Registrar no log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

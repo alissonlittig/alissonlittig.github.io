@@ -1,0 +1,27 @@
+.kpis.k3{grid-template-columns:repeat(3,1fr)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:0 0 14px}
+.ba h3{font-size:16px;margin:0 0 12px;font-weight:700}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
+.flow li{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;min-height:48px}
+.t{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;font-style:normal;text-align:center;padding:4px 0;border-radius:6px;border:1px solid var(--line);color:var(--mut)}
+.t.p{color:var(--tx);border-color:var(--mut)}.t.i{color:#111;background:var(--ac);border-color:var(--ac)}.t.a{color:var(--ok);border-color:var(--ok)}
+.ctl{display:grid;gap:8px;margin:0 0 14px}
+.ctl label{font-weight:600}.ctl b{font:700 18px var(--mono);color:var(--ac)}
+input[type=range]{width:100%;accent-color:#ff7a2f;height:44px}
+.prem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 10px}
+.prem label{display:grid;gap:4px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.prem input,select{background:#0f0f0f;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;font:15px var(--sans);color:var(--tx);width:100%}
+.tabw{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{padding:9px 10px;border-top:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);border-top:0}
+tr.on{background:#1f1a16}tr.on td:first-child{box-shadow:inset 3px 0 var(--ac)}
+td.mono{font-family:var(--mono)}
+.tkv{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.tkv .box{background:#0f0f0f;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14.5px}
+.tkv pre{margin:0;font:12.5px/1.55 var(--mono);white-space:pre-wrap;word-break:break-word}
+.tkv h3{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.nodes{margin:0 0 14px;padding-left:20px;color:var(--mut);font-size:14.5px}.nodes li{margin:0 0 6px}.nodes b{color:var(--tx)}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+@media(max-width:900px){.ba,.tkv{grid-template-columns:1fr}.kpis.k3{grid-template-columns:1fr}.prem{grid-template-columns:1fr 1fr}}

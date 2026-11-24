@@ -62,10 +62,10 @@
   <div class="wrap">
     <h2 class="sec-head" id="h-proj"><span lang="pt">Projetos</span><span lang="en">Projects</span></h2>
     <div class="tabs" role="tablist" aria-label="Tipo de trabalho" data-en-aria="Type of work">
-      <a role="tab" id="t-automacoes" href="#automacoes" aria-controls="automacoes" aria-selected="false">Automações<small>42</small></a>
+      <a role="tab" id="t-automacoes" href="#automacoes" aria-controls="automacoes" aria-selected="false">Automações<small>43</small></a>
       <a role="tab" id="t-rag" href="#rag" aria-controls="rag" aria-selected="false">RAG<small>21</small></a>
       <a role="tab" id="t-crms" href="#crms" aria-controls="crms" aria-selected="false">CRMs<small>27</small></a>
-      <a role="tab" id="t-dashboards" href="#dashboards" aria-controls="dashboards" aria-selected="false">Dashboards<small>25</small></a>
+      <a role="tab" id="t-dashboards" href="#dashboards" aria-controls="dashboards" aria-selected="false">Dashboards<small>26</small></a>
       <a role="tab" id="t-websites" href="#websites" aria-controls="websites" aria-selected="false">Websites<small>36</small></a>
       <a role="tab" id="t-landing-pages" href="#landing-pages" aria-controls="landing-pages" aria-selected="false">Landing pages<small>22</small></a>
       <a role="tab" id="t-apps-e-codigo" href="#apps-e-codigo" aria-controls="apps-e-codigo" aria-selected="false">Apps e código<small>3</small></a>
@@ -79,6 +79,13 @@
   <div class="panel" id="automacoes" role="tabpanel" aria-labelledby="t-automacoes" tabindex="-1">
     <p class="fict"><span lang="pt">Automações em n8n, Python, Node-RED, PowerShell, RPA e agentes de IA, com dados fictícios e sem credenciais</span><span lang="en">Automations in n8n, Python, Node-RED, PowerShell, RPA and AI agents, with fictional data and no credentials</span></p>
     <div class="grid">
+      <article class="tile">
+        <a class="pic" href="projetos/caso-triagem-suporte-ia/" tabindex="-1" aria-hidden="true"><span class="sel">n8n</span><img src="assets/img/caso-triagem-ia-d.webp" width="1200" height="750" loading="lazy" alt=""></a>
+        <h3><a href="projetos/caso-triagem-suporte-ia/">Case: triagem de suporte com IA, sem a IA decidir sozinha</a></h3>
+        <p class="tag"><span lang="pt">Case antes e depois · n8n + modelo de linguagem + revisão humana</span><span lang="en">Before and after case · n8n + language model + human review</span></p>
+        <p class="d"><span lang="pt">Fluxo documentado de 9 nós: o modelo devolve categoria, urgência e confiança em JSON, 4 regras fixas escolhem a rota e cobrança, acesso e cancelamento ficam sempre com uma pessoa. A página compara antes e depois e deixa mexer no limiar de confiança e nas premissas de tempo. As saídas do modelo são simuladas e os minutos são premissas, ditos na página. Workflow para baixar, código e 8 testes.</span><span lang="en">A documented 9-node flow: the model returns category, urgency and confidence as JSON, 4 fixed rules pick the route, and billing, access and cancellation always stay with a person. The page compares before and after and lets you change the confidence threshold and the time assumptions. The model outputs are simulated and the minutes are assumptions, both stated on the page. Downloadable workflow, code and 8 tests.</span></p>
+        <p class="links"><a class="lnk" href="projetos/caso-triagem-suporte-ia/"><span lang="pt">Abrir o case</span><span lang="en">Open the case</span></a><a class="lnk" href="projetos/caso-triagem-suporte-ia/workflow.json" download><span lang="pt">Baixar o workflow</span><span lang="en">Download the workflow</span></a></p>
+      </article>
       <article class="tile">
         <a class="pic" href="automacoes/demos/01-captura-de-lead/index.html" tabindex="-1" aria-hidden="true"><span class="sel">n8n</span><img src="assets/img/demo-captura-d.webp" width="1200" height="675" loading="lazy" alt=""></a>
         <h3><a href="automacoes/demos/01-captura-de-lead/index.html">Captura de lead com resposta automática</a></h3>
@@ -804,6 +811,13 @@
   <div class="panel" id="dashboards" role="tabpanel" aria-labelledby="t-dashboards" tabindex="-1">
     <div class="grid">
       <article class="tile">
+        <a class="pic" href="projetos/central-de-operacoes/" tabindex="-1" aria-hidden="true"><img src="assets/img/central-operacoes-d.webp" width="1200" height="750" loading="lazy" alt=""></a>
+        <h3><a href="projetos/central-de-operacoes/">Central de Operações: validação, auditoria e relatório semanal</a></h3>
+        <p class="tag"><span lang="pt">Painel de operações · JavaScript puro, sem biblioteca</span><span lang="en">Operations dashboard · plain JavaScript, no library</span></p>
+        <p class="d"><span lang="pt">O arquivo de pedidos da semana passa por 10 regras de negócio (ID duplicado, total que não fecha, status fora da lista, datas fora de ordem, SLA e outras) antes de virar relatório. Cada achado traz o motivo, o conserto e os pedidos afetados; o log de auditoria guarda o hash do arquivo; o relatório sai pronto para copiar, baixar ou imprimir. Cole o seu próprio CSV. Dados fictícios, defeitos plantados por mim (dito na página). 14 testes.</span><span lang="en">The week's order file goes through 10 business rules (duplicate ID, total that does not add up, status outside the list, dates out of order, SLA and more) before it becomes a report. Each finding shows the reason, the fix and the affected orders; the audit log keeps the file hash; the report is ready to copy, download or print. Paste your own CSV. Fictional data, defects planted by me (stated on the page). 14 tests.</span></p>
+        <p class="links"><a class="lnk" href="projetos/central-de-operacoes/"><span lang="pt">Abrir o painel</span><span lang="en">Open the dashboard</span></a></p>
+      </article>
+      <article class="tile">
         <a class="pic" href="https://alissonlittig.github.io/orla-commerce-dashboard/" tabindex="-1" aria-hidden="true"><img src="assets/img/vela-d.webp" width="1200" height="750" loading="lazy" alt=""></a>
         <h3><a href="https://alissonlittig.github.io/orla-commerce-dashboard/">Vela Commerce Pulse</a></h3>
         <p class="tag"><span lang="pt">Painel de e-commerce · D3 + Vite</span><span lang="en">E-commerce dashboard · D3 + Vite</span></p>
@@ -1478,9 +1492,9 @@
 <section class="sec" style="padding-top:0" aria-label="Números" data-en-aria="Numbers">
   <div class="wrap">
     <dl class="nums">
-      <div><dt><span lang="pt">automações com demo</span><span lang="en">automations with demo</span></dt><dd>40</dd></div>
+      <div><dt><span lang="pt">automações com demo</span><span lang="en">automations with demo</span></dt><dd>41</dd></div>
       <div><dt><span lang="pt">CRMs</span><span lang="en">CRMs</span></dt><dd>25</dd></div>
-      <div><dt><span lang="pt">dashboards</span><span lang="en">dashboards</span></dt><dd>24</dd></div>
+      <div><dt><span lang="pt">dashboards</span><span lang="en">dashboards</span></dt><dd>25</dd></div>
       <div><dt><span lang="pt">projetos de RAG</span><span lang="en">RAG projects</span></dt><dd>20</dd></div>
       <div><dt><span lang="pt">apps e bibliotecas</span><span lang="en">apps and libraries</span></dt><dd>3</dd></div>
     </dl>

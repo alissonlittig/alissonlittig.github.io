@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case: triagem de suporte com agente de IA no n8n, antes e depois · Alisson Littig</title>
+<meta name="description" content="Case n8n: IA classifica tickets, regras roteiam e a decisão sensível fica com uma pessoa. Antes e depois com premissas declaradas. Dados fictícios.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="canonical" href="https://alissonlittig.github.io/projetos/caso-triagem-suporte-ia/">
+<meta property="og:url" content="https://alissonlittig.github.io/projetos/caso-triagem-suporte-ia/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Case: triagem de suporte com IA no n8n · Alisson Littig">
+<meta property="og:description" content="Antes e depois, regras de roteamento, workflow para importar e o limiar de confiança medido. Dados fictícios.">
+<meta property="og:image" content="https://alissonlittig.github.io/assets/og.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="caso.css">
+</head>
+<body>
+<a class="skip" href="#caso"><span lang="pt">Pular para o case</span><span lang="en">Skip to the case</span></a>
+<header class="top">
+  <a class="back" href="../../index.html#automacoes"><span lang="pt">← Portfólio</span><span lang="en">← Portfolio</span></a>
+  <div class="lg" role="group" aria-label="Idioma / Language"><button type="button" data-l="pt" aria-pressed="true">PT</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+</header>
+
+<main id="caso" class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span lang="pt">Case de automação · cenário fictício</span><span lang="en">Automation case · fictional scenario</span></p>
+    <h1><span lang="pt">Triagem de suporte com IA, sem a IA decidir sozinha</span><span lang="en">Support triage with AI, without the AI deciding alone</span></h1>
+    <p class="lede"><span lang="pt">Uma equipe pequena de suporte gasta a manhã lendo e classificando tickets antes de responder qualquer um. O fluxo abaixo faz essa leitura com um modelo, aplica regras fixas de roteamento e deixa cobrança, acesso e cancelamento sempre com uma pessoa. Os números vêm de 240 tickets inventados e de premissas que você pode mudar.</span><span lang="en">A small support team spends the morning reading and sorting tickets before answering any of them. The flow below does that reading with a model, applies fixed routing rules and always leaves billing, access and cancellation with a person. The numbers come from 240 invented tickets and from assumptions you can change.</span></p>
+  </section>
+
+  <section class="kpis k3" id="kpis" aria-live="polite"></section>
+
+  <section class="card" aria-labelledby="h-ad">
+    <h2 id="h-ad"><b>1</b><span lang="pt">Antes e depois</span><span lang="en">Before and after</span></h2>
+    <div class="ba">
+      <div>
+        <h3><span lang="pt">Antes · tudo na mão</span><span lang="en">Before · all manual</span></h3>
+        <ol class="flow">
+          <li><i class="t p">pessoa</i><span lang="pt">Abre a caixa e lê o ticket</span><span lang="en">Opens the inbox and reads the ticket</span></li>
+          <li><i class="t p">pessoa</i><span lang="pt">Decide categoria e urgência</span><span lang="en">Decides category and urgency</span></li>
+          <li><i class="t p">pessoa</i><span lang="pt">Copia para a fila certa</span><span lang="en">Copies it to the right queue</span></li>
+          <li><i class="t p">pessoa</i><span lang="pt">Escreve a resposta do zero</span><span lang="en">Writes the reply from scratch</span></li>
+          <li><i class="t p">pessoa</i><span lang="pt">Anota na planilha (às vezes)</span><span lang="en">Notes it in the sheet (sometimes)</span></li>
+        </ol>
+      </div>
+      <div>
+        <h3><span lang="pt">Depois · a IA lê, as regras roteiam, a pessoa decide</span><span lang="en">After · AI reads, rules route, a person decides</span></h3>
+        <ol class="flow">
+          <li><i class="t a">webhook</i><span lang="pt">Ticket entra e é normalizado</span><span lang="en">Ticket comes in and is normalized</span></li>
+          <li><i class="t i">IA</i><span lang="pt">Modelo devolve JSON: categoria, urgência, confiança, resumo</span><span lang="en">Model returns JSON: category, urgency, confidence, summary</span></li>
+          <li><i class="t a">regra</i><span lang="pt">Código valida o JSON e escolhe a rota (4 regras)</span><span lang="en">Code validates the JSON and picks the route (4 rules)</span></li>
+          <li><i class="t p">pessoa</i><span lang="pt">Aprova rascunho, revisa ou atende o crítico</span><span lang="en">Approves a draft, reviews or handles the critical one</span></li>
+          <li><i class="t a">log</i><span lang="pt">Uma linha por ticket, base da auditoria</span><span lang="en">One row per ticket, basis of the audit</span></li>
+        </ol>
+      </div>
+    </div>
+    <p class="mut small"><span lang="pt">As regras, nesta ordem: urgência crítica escala; categoria sensível vai para revisão; confiança abaixo do limiar vai para revisão; o resto vira rascunho para aprovação. A IA nunca envia resposta.</span><span lang="en">The rules, in this order: critical urgency escalates; a sensitive category goes to review; confidence below the threshold goes to review; the rest becomes a draft for approval. The AI never sends a reply.</span></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-lim">
+    <h2 id="h-lim"><b>2</b><span lang="pt">Mexa no limiar e nas premissas</span><span lang="en">Play with the threshold and assumptions</span></h2>
+    <div class="ctl">
+      <label for="lim"><span lang="pt">Limiar de confiança</span><span lang="en">Confidence threshold</span>: <b id="limv">0,75</b></label>
+      <input type="range" id="lim" min="0.5" max="0.95" step="0.05" value="0.75">
+    </div>
+    <div class="prem" role="group" aria-label="Premissas em minutos por ticket" data-en-aria="Assumptions in minutes per ticket">
+      <label>antes<input type="number" inputmode="decimal" min="0" step="0.5" id="p-antes"></label>
+      <label>escalar<input type="number" inputmode="decimal" min="0" step="0.5" id="p-escalar"></label>
+      <label>revisão<input type="number" inputmode="decimal" min="0" step="0.5" id="p-revisao"></label>
+      <label>aprovar rascunho<input type="number" inputmode="decimal" min="0" step="0.5" id="p-rascunho"></label>
+    </div>
+    <p class="small"><span lang="pt">Minutos por ticket. São premissas minhas, não medição: a faixa de 8 a 12 minutos de triagem manual vem de um artigo de terceiros, também sem método descrito. Troque pelos seus números.</span><span lang="en">Minutes per ticket. These are my assumptions, not measurements: the 8 to 12 minute range for manual triage comes from a third-party article that also gives no method. Replace with your own.</span></p>
+    <div id="tab" class="tabw" tabindex="0" role="region" aria-label="Tabela por limiar (rolável)" data-en-aria="Table by threshold (scrollable)"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-tk">
+    <h2 id="h-tk"><b>3</b><span lang="pt">Um ticket por dentro</span><span lang="en">One ticket, inside</span></h2>
+    <label class="sr" for="tk"><span lang="pt">Escolha um ticket</span><span lang="en">Pick a ticket</span></label>
+    <select id="tk"></select>
+    <div id="tkv" class="tkv"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-wf">
+    <h2 id="h-wf"><b>4</b><span lang="pt">O workflow</span><span lang="en">The workflow</span></h2>
+    <p class="mut"><span lang="pt">9 nós, sem credenciais no arquivo; endereço e modelo vêm de variáveis de ambiente. O nó "Validar e rotear" tem o mesmo código que a simulação desta página (testado em Node; saída inválida do modelo cai em revisão humana).</span><span lang="en">9 nodes, no credentials in the file; address and model come from environment variables. The "Validar e rotear" node has the same code as this page's simulation (tested in Node; invalid model output falls back to human review).</span></p>
+    <ol class="nodes">
+      <li><b>Webhook: novo ticket</b> <span lang="pt">recebe id, texto e canal</span><span lang="en">receives id, text and channel</span></li>
+      <li><b>Normalizar</b> <span lang="pt">corta o texto em 2.000 caracteres</span><span lang="en">trims the text to 2,000 characters</span></li>
+      <li><b>LLM: classificar (JSON)</b> <span lang="pt">temperatura 0, resposta só em JSON, timeout de 20 s</span><span lang="en">temperature 0, JSON-only answer, 20 s timeout</span></li>
+      <li><b>Validar e rotear</b> <span lang="pt">categoria fora da lista vira "desconhecida" e revisão</span><span lang="en">a category outside the list becomes "desconhecida" and review</span></li>
+      <li><b>Switch: rota</b> <span lang="pt">escalar, revisão ou rascunho</span><span lang="en">escalate, review or draft</span></li>
+      <li><b>Escalar · Fila humana · Rascunho</b> <span lang="pt">3 destinos; o crítico aciona o plantão</span><span lang="en">3 destinations; the critical one pages on-call</span></li>
+      <li><b>Registrar no log</b> <span lang="pt">id, categoria, confiança, rota, limiar e hora</span><span lang="en">id, category, confidence, route, threshold and time</span></li>
+    </ol>
+    <div class="acts">
+      <a class="btn pri" href="workflow.json" download><span lang="pt">Baixar workflow.json</span><span lang="en">Download workflow.json</span></a>
+      <a class="btn" href="logic.js"><span lang="pt">Ver logic.js</span><span lang="en">View logic.js</span></a>
+      <a class="btn" href="test.js"><span lang="pt">Ver os 8 testes</span><span lang="en">View the 8 tests</span></a>
+    </div>
+  </section>
+
+  <section class="card notes" aria-labelledby="h-d">
+    <h2 id="h-d"><span lang="pt">Decisões e limites, ditos de uma vez</span><span lang="en">Decisions and limits, stated once</span></h2>
+    <ul>
+      <li><span lang="pt"><b>Por que a IA não envia.</b> Em cobrança, acesso e cancelamento um erro custa dinheiro ou segurança. Metade das categorias deste cenário é sensível, então só uma parte dos tickets vira rascunho direto. Esse é o desenho, não uma falha.</span><span lang="en"><b>Why the AI does not send.</b> In billing, access and cancellation a mistake costs money or security. Half of the categories here are sensitive, so only part of the tickets become a direct draft. That is the design, not a flaw.</span></li>
+      <li><span lang="pt"><b>As saídas do modelo são simuladas.</b> Nenhum modelo de verdade foi chamado: gerei a categoria e a confiança com uma semente fixa, com acerto maior quando a confiança é alta. O que a página mostra de verdade é o efeito do limiar sobre as rotas, e o formato do fluxo. Não é a precisão de um modelo.</span><span lang="en"><b>The model outputs are simulated.</b> No real model was called: I generated category and confidence with a fixed seed, with higher accuracy when confidence is high. What the page really shows is the effect of the threshold on the routes, and the shape of the flow. It is not a model's accuracy.</span></li>
+      <li><span lang="pt"><b>O limiar 0,75 é ponto de partida.</b> Subir o limiar derruba erros de rota e sobe a revisão desnecessária; a tabela mostra os dois lados. Em produção eu mediria 2 semanas com a pessoa conferindo tudo antes de fixar o número.</span><span lang="en"><b>0.75 is a starting point.</b> Raising the threshold drops routing errors and raises unnecessary review; the table shows both sides. In production I would measure 2 weeks with a person checking everything before fixing the number.</span></li>
+      <li><span lang="pt"><b>Não executei o workflow.</b> O JSON foi gerado por script, conferido (nós e conexões) e o código dos nós rodou em Node. Importar no n8n e ligar a uma API de modelo é o próximo passo e não foi feito aqui.</span><span lang="en"><b>I did not run the workflow.</b> The JSON was generated by a script, checked (nodes and connections) and the node code ran in Node. Importing it into n8n and wiring a model API is the next step and was not done here.</span></li>
+    </ul>
+  </section>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
