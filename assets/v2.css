@@ -209,3 +209,5 @@ html{scroll-padding-top:128px}
   .av #novos+.sub p{display:none}
 }
 .row .x a{min-height:44px}
+.js .list:not(.tudo) .row.mais{display:none}
+@media(min-width:1024px){.dev .areas{margin-top:20px}}
