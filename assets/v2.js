@@ -92,6 +92,7 @@
     fetch(box.dataset.src,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){
       var list=(j&&j.videos||[]).filter(function(v){return v&&v.arquivo&&v.poster&&v.titulo});
       if(!list.length)return;
+      if(list.map(function(v){return v.arquivo}).join('|')===box.dataset.sig)return;
       var base=box.dataset.base||'';
       var top=list.filter(function(v){return v.destaque})[0], rest=list.filter(function(v){return v!==top});
       var html='';

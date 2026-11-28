@@ -1,7 +1,7 @@
 # assets/video — vídeos novos do portfólio
 
 A área **Audiovisual** da home (`index.html#audiovisual`) lê `videos.json` e mostra o bloco "Trabalhos recentes" acima dos Reels da Alta Estima.
-Lista vazia = o bloco não aparece (nada de caixa vazia no site).
+O HTML da home ja traz a lista gravada (sem salto de tela); se videos.json mudar, o JS refaz o bloco. Lista vazia = o bloco não aparece (nada de caixa vazia no site).
 
 ## Como pôr um vídeo
 1. Copie para esta pasta o vídeo e o pôster com o mesmo nome:
