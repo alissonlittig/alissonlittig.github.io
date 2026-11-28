@@ -1,3 +1,64 @@
 {
-  "videos": []
+  "videos": [
+    {
+      "titulo": {
+        "pt": "Cidade em 123 BPM",
+        "en": "City at 123 BPM"
+      },
+      "descricao": {
+        "pt": "Do dia à noite com cortes na batida, hyperlapse e rampas de velocidade. Peça autoral.",
+        "en": "Day to night, cut on the beat, with hyperlapse and speed ramps. Self-initiated."
+      },
+      "formato": "16:9",
+      "duracao": "0:19",
+      "arquivo": "assets/video/cidade-beat-sync.mp4",
+      "poster": "assets/video/cidade-beat-sync.webp",
+      "destaque": true
+    },
+    {
+      "titulo": {
+        "pt": "Tour de apartamento",
+        "en": "Apartment tour"
+      },
+      "descricao": {
+        "pt": "Ritmo suave, cor quente e rótulo de cada cômodo; também em 16:9. Peça autoral.",
+        "en": "Gentle pacing, warm grade and room labels; also in 16:9. Self-initiated."
+      },
+      "formato": "9:16",
+      "duracao": "0:25",
+      "arquivo": "assets/video/imovel-tour.mp4",
+      "poster": "assets/video/imovel-tour.webp",
+      "destaque": false
+    },
+    {
+      "titulo": {
+        "pt": "Smartwatch",
+        "en": "Smartwatch"
+      },
+      "descricao": {
+        "pt": "Macro, rampas de velocidade e efeitos sonoros em cada evento. Peça autoral.",
+        "en": "Macro shots, speed ramps and a sound effect for each event. Self-initiated."
+      },
+      "formato": "9:16",
+      "duracao": "0:17",
+      "arquivo": "assets/video/produto-smartwatch.mp4",
+      "poster": "assets/video/produto-smartwatch.webp",
+      "destaque": false
+    },
+    {
+      "titulo": {
+        "pt": "Pizzaria",
+        "en": "Pizzeria"
+      },
+      "descricao": {
+        "pt": "Gancho no primeiro segundo e o preparo da massa até a mesa. Peça autoral.",
+        "en": "Hook in the first second, from dough to table. Self-initiated."
+      },
+      "formato": "9:16",
+      "duracao": "0:17",
+      "arquivo": "assets/video/restaurante-pizzaria.mp4",
+      "poster": "assets/video/restaurante-pizzaria.webp",
+      "destaque": false
+    }
+  ]
 }
