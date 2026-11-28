@@ -119,5 +119,6 @@
     var has=[].some.call(chips,function(c){return c.dataset.a===h0});
     if(has){filt(h0,false);var L=D.getElementById('lista');if(L)L.scrollIntoView()}
     else filt('todos',false);
+    window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if([].some.call(chips,function(c){return c.dataset.a===h})){filt(h,false);D.getElementById('lista').scrollIntoView()}});
   }
 })();
