@@ -209,3 +209,4 @@ html{scroll-padding-top:128px}
   .av #novos+.sub p{display:none}
 }
 .canais,.sec.dev,.ct,.strip.p{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.row .x a{min-height:44px}
