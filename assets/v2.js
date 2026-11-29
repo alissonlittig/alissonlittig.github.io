@@ -65,13 +65,13 @@
   D.querySelectorAll('.post').forEach(function(p){
     var s=p.querySelector('.slides'),n=s.children.length,cnt=p.querySelector('.ctl span'),pr=p.querySelector('.prev'),nx=p.querySelector('.next');
     function idx(){return Math.round(s.scrollLeft/s.clientWidth)}
-    function upd(){var i=idx();cnt.textContent=(i+1)+' / '+n;pr.disabled=i<=0;nx.disabled=i>=n-1}
-    var raf=0;s.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(upd)},{passive:true});
+    function upd(z){var i=z===0?0:idx();cnt.textContent=(i+1)+' / '+n;pr.disabled=i<=0;nx.disabled=i>=n-1}
+    var raf=0;s.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){upd()})},{passive:true});
     function go(d){s.scrollTo({left:(idx()+d)*s.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
     pr.addEventListener('click',function(){go(-1)});nx.addEventListener('click',function(){go(1)});
     s.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
     s.addEventListener('focus',function(){var st=p.closest('.strip');if(st){var r=p.getBoundingClientRect(),q=st.getBoundingClientRect();if(r.left<q.left||r.right>q.right)st.scrollLeft+=r.left-q.left-parseFloat(getComputedStyle(st).scrollPaddingLeft||0)}});
-    upd();
+    upd(0);
   });
 
   /* ---------- videos novos: assets/video/videos.json ---------- */
