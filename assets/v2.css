@@ -212,3 +212,5 @@ html{scroll-padding-top:128px}
 .js .list:not(.tudo) .row.mais{display:none}
 @media(min-width:1024px){.dev .areas{margin-top:20px}}
 @media(min-width:1024px){.reel-main .frame.h{max-height:70vh;aspect-ratio:16/9;width:min(100%,calc(70vh*16/9))}.reel-main{margin-bottom:24px}}
+
+video:fullscreen,video:-webkit-full-screen{position:static!important;inset:auto!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:50% 50%!important;transform:none!important;aspect-ratio:auto!important;background:#000!important;border-radius:0!important;filter:none!important;clip-path:none!important}:fullscreen video{object-fit:contain!important;transform:none!important}

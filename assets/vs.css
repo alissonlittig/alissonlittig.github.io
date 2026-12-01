@@ -53,3 +53,5 @@ figcaption span{color:var(--mut);font-size:14px}
 @media(prefers-reduced-motion:reduce){.ico{transition:none}.track{scroll-behavior:auto}}
 .filtering #videos-social{display:none}
 .vs-h .lnk{display:inline-flex;align-items:center;min-height:44px;padding:0}
+
+video:fullscreen,video:-webkit-full-screen{position:static!important;inset:auto!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:50% 50%!important;transform:none!important;aspect-ratio:auto!important;background:#000!important;border-radius:0!important;filter:none!important;clip-path:none!important}:fullscreen video{object-fit:contain!important;transform:none!important}
