@@ -94,10 +94,11 @@
       if(!list.length)return;
       if(list.map(function(v){return v.arquivo}).join('|')===box.dataset.sig)return;
       var base=box.dataset.base||'';
-      var top=list.filter(function(v){return v.destaque})[0], rest=list.filter(function(v){return v!==top});
+      var tops=list.filter(function(v){return v.destaque}).slice(0,2), rest=list.filter(function(v){return tops.indexOf(v)<0}), nt=tops.length;
       var html='';
-      if(top)html+='<div class="reel-main'+(top.formato==='16:9'?'':' v')+'">'+clip(top,0,base)+'</div>';
-      if(rest.length)html+='<div class="strip r">'+rest.map(function(v,i){return clip(v,i+1,base)}).join('')+'</div>';
+      if(nt===1)html+='<div class="reel-main'+(tops[0].formato==='16:9'?'':' v')+'">'+clip(tops[0],0,base)+'</div>';
+      else if(nt>1)html+='<div class="reel-main duo">'+tops.map(function(v,i){return clip(v,i,base)}).join('')+'</div>';
+      if(rest.length)html+='<div class="strip r">'+rest.map(function(v,i){return clip(v,i+nt,base)}).join('')+'</div>';
       box.querySelector('.slot').innerHTML=html; box.hidden=false;
       wireAllVideos(box); setLang(root.dataset.lang);
     }).catch(function(){});

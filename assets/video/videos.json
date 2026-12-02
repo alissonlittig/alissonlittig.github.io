@@ -2,6 +2,66 @@
   "videos": [
     {
       "titulo": {
+        "pt": "Anúncio de app (SaaS)",
+        "en": "SaaS app ad"
+      },
+      "descricao": {
+        "pt": "Texto cinético e interface animada, com cortes e sons na batida. Marca e números fictícios. Peça autoral.",
+        "en": "Kinetic type and animated UI, with cuts and sound on the beat. Fictional brand and figures. Self-initiated."
+      },
+      "formato": "16:9",
+      "duracao": "0:24",
+      "arquivo": "assets/video/saas-anuncio.mp4",
+      "poster": "assets/video/saas-anuncio.webp",
+      "destaque": true
+    },
+    {
+      "titulo": {
+        "pt": "Viagem e hotel",
+        "en": "Travel and hotel"
+      },
+      "descricao": {
+        "pt": "Correção de cor em transição de cru para final, dissolves na batida. Hotel fictício. Peça autoral.",
+        "en": "Color grade revealed from raw to final, dissolves on the beat. Fictional hotel. Self-initiated."
+      },
+      "formato": "16:9",
+      "duracao": "0:25",
+      "arquivo": "assets/video/viagem-cinematico.mp4",
+      "poster": "assets/video/viagem-cinematico.webp",
+      "destaque": true
+    },
+    {
+      "titulo": {
+        "pt": "Clipe de podcast",
+        "en": "Podcast clip"
+      },
+      "descricao": {
+        "pt": "Legenda palavra por palavra, cortes de pausa, zoom e b-roll. Fala real da NASA (domínio público). Peça autoral.",
+        "en": "Word-by-word captions, pause cuts, punch-ins and b-roll. Real NASA speech (public domain). Self-initiated."
+      },
+      "formato": "9:16",
+      "duracao": "0:30",
+      "arquivo": "assets/video/podcast-clip.mp4",
+      "poster": "assets/video/podcast-clip.webp",
+      "destaque": false
+    },
+    {
+      "titulo": {
+        "pt": "Fitness no beat",
+        "en": "Fitness on the beat"
+      },
+      "descricao": {
+        "pt": "Cortes na batida, rampas de velocidade e títulos de impacto. Marca fictícia. Peça autoral.",
+        "en": "Beat cuts, speed ramps and impact titles. Fictional brand. Self-initiated."
+      },
+      "formato": "9:16",
+      "duracao": "0:16",
+      "arquivo": "assets/video/fitness-beat.mp4",
+      "poster": "assets/video/fitness-beat.webp",
+      "destaque": false
+    },
+    {
+      "titulo": {
         "pt": "Cidade em 123 BPM",
         "en": "City at 123 BPM"
       },
@@ -13,7 +73,7 @@
       "duracao": "0:19",
       "arquivo": "assets/video/cidade-beat-sync.mp4",
       "poster": "assets/video/cidade-beat-sync.webp",
-      "destaque": true
+      "destaque": false
     },
     {
       "titulo": {
