@@ -36,11 +36,11 @@
         "en": "Podcast clip"
       },
       "descricao": {
-        "pt": "Legenda palavra por palavra, cortes de pausa, zoom e b-roll. Fala real da NASA (domínio público). Peça autoral.",
-        "en": "Word-by-word captions, pause cuts, punch-ins and b-roll. Real NASA speech (public domain). Self-initiated."
+        "pt": "Astronauta da NASA falando: legenda palavra por palavra com destaque, cortes de pausa, zoom a cada frase e b-roll da Terra. Entrevista real em domínio público. Peça autoral.",
+        "en": "A NASA astronaut on camera: word-by-word captions with keyword highlights, pause cuts, a punch-in on every line and Earth b-roll. Real public-domain interview. Self-initiated."
       },
       "formato": "9:16",
-      "duracao": "0:30",
+      "duracao": "0:29",
       "arquivo": "assets/video/podcast-clip.mp4",
       "poster": "assets/video/podcast-clip.webp",
       "destaque": false
