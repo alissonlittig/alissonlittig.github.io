@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAGRENATION: sala de voz e tela compartilhada feita do zero · Alisson Littig</title>
+<meta name="description" content="Case do BAGRENATION: app próprio de voz e tela compartilhada para Windows, Android e navegador, com demo interativa e dados fictícios.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="canonical" href="https://alissonlittig.github.io/projetos/bagrenation/">
+<meta property="og:url" content="https://alissonlittig.github.io/projetos/bagrenation/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BAGRENATION: sala de voz e tela compartilhada · Alisson Littig">
+<meta property="og:description" content="App próprio estilo Discord para Windows, Android e navegador. Demonstração interativa com dados fictícios.">
+<meta property="og:image" content="https://alissonlittig.github.io/projetos/bagrenation/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="bagre.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="case.css?v=s2569">
+<noscript><style>.vista{aspect-ratio:auto}.vista iframe,.pausa{display:none}.cartaz{display:grid;justify-items:center;gap:16px;padding:18px}.cartaz img{width:min(100%,300px);height:auto}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#caso"><span lang="pt">Pular para o case</span><span lang="en">Skip to the case</span></a>
+<header class="top">
+  <a class="back" href="../../index.html#desenvolvimento"><span lang="pt">← Portfólio</span><span lang="en">← Portfolio</span></a>
+  <div class="lg" role="group" aria-label="Idioma / Language"><button type="button" data-l="pt" aria-pressed="true">PT</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+</header>
+
+<main id="caso">
+  <section class="hero wrap">
+    <p class="sobre"><img src="bagre.svg" alt="" width="56" height="56"><span lang="pt">App próprio · Windows, Android e navegador</span><span lang="en">My own app · Windows, Android and browser</span></p>
+    <h1><span lang="pt">BAGRENATION: sala de voz e tela compartilhada, feita do zero</span><span lang="en">BAGRENATION: a voice room with screen sharing, built from scratch</span></h1>
+    <p class="lede"><span lang="pt">Um app no estilo Discord que eu criei para mim e para os meus amigos: chat de voz, tela compartilhada com o som do jogo, chat com imagem, GIF e vídeo, webcam e um bot de música. A janela abaixo é a interface real do app, rodando aqui mesmo com uma sala e pessoas fictícias, sem servidor.</span><span lang="en">A Discord-style app I built for my friends and me: voice chat, screen sharing with the game's audio, chat with images, GIFs and video, webcam and a music bot. The window below is the app's real interface, running right here with a fictional room and fictional people, with no server.</span></p>
+  </section>
+
+  <section class="palco wrap" aria-labelledby="h-demo">
+    <h2 id="h-demo" class="sr"><span lang="pt">Demonstração interativa</span><span lang="en">Interactive demo</span></h2>
+    <figure class="janela">
+      <div class="barra">
+        <span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="tit"><span lang="pt">BAGRENATION · demonstração · dados fictícios</span><span lang="en">BAGRENATION · demo · fictional data</span></span>
+        <button type="button" class="pausa" id="pausa" aria-pressed="false" data-reduzir-movimento><span lang="pt">Pausar animação</span><span lang="en">Pause animation</span></button>
+        <a class="abrir" href="demo/"><span lang="pt">Abrir em tela própria</span><span lang="en">Open full screen</span></a>
+      </div>
+      <div class="vista" id="vista">
+        <iframe id="demo" data-src="demo/" title="Demonstração do BAGRENATION com sala e pessoas fictícias" loading="lazy" width="1366" height="800" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+        <a class="cartaz" href="demo/">
+          <picture><source type="image/webp" srcset="demo-390.webp"><img src="demo-390.webp" alt="Interface do BAGRENATION no celular: Player2 transmite a tela de um jogo e Player3 está com a câmera ligada" width="390" height="844" loading="lazy" decoding="async"></picture>
+          <span class="btn"><span lang="pt">Abrir a demonstração</span><span lang="en">Open the demo</span></span>
+        </a>
+      </div>
+      <figcaption><span lang="pt">Experimente: escreva no #chat, aperte o microfone, use «Retrair laterais» (tecla F). Nada sai desta página.</span><span lang="en">Try it: type in #chat, press the mic button, use «Retrair laterais» (F key). The app itself is in Portuguese. Nothing leaves this page.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="nums wrap" aria-label="Números"><ul>
+    <li><b>22</b><span lang="pt">versões publicadas em 20 dias, de 14/11 a 03/12/2026</span><span lang="en">releases shipped in 20 days, Nov 14 to Dec 3, 2026</span></li>
+    <li><b>3</b><span lang="pt">plataformas com o mesmo código: navegador, Windows e Android</span><span lang="en">platforms from one codebase: browser, Windows and Android</span></li>
+    <li><b>2,2&nbsp;MB</b><span lang="pt">instalador do Windows (o APK do Android tem 4,0&nbsp;MB)</span><span lang="en">Windows installer (the Android APK is 4.0&nbsp;MB)</span></li>
+    <li><b>60–125&nbsp;ms</b><span lang="pt">atraso de voz de boca a ouvido, medido no teste automático</span><span lang="en">mouth-to-ear voice delay, measured in the automated test</span></li>
+  </ul></section>
+
+  <div class="wrap corpo">
+    <section class="bloco" aria-labelledby="h-p">
+      <h2 id="h-p"><span lang="pt">O problema</span><span lang="en">The problem</span></h2>
+      <p><span lang="pt">Para jogar e assistir junto, o grupo dependia de um app de terceiros, com conta, regras e qualidade de transmissão que não eram nossas. Eu queria um lugar próprio, sem cadastro, onde a tela vai com o som do jogo, a voz chega com o menor atraso possível e o servidor é fechado para quem foi convidado. O projeto começou como um compartilhamento de tela por link e virou o servidor fixo do grupo.</span><span lang="en">To play and watch together, the group relied on a third-party app, with accounts, rules and stream quality that weren't ours. I wanted our own place, with no sign-up, where the screen goes with the game's audio, voice arrives with the lowest possible delay and the server is closed to invited people only. It started as link-based screen sharing and became the group's permanent server.</span></p>
+    </section>
+
+    <section class="bloco" aria-labelledby="h-r">
+      <h2 id="h-r"><span lang="pt">O que ele faz</span><span lang="en">What it does</span></h2>
+      <dl class="recursos">
+        <div><dt><span lang="pt">Tela com áudio</span><span lang="en">Screen with audio</span></dt><dd><span lang="pt">Tela inteira, janela ou jogo, com o som junto, de 720p/30 até 1440p/60. No Windows, o som do PC vai sem a voz do canal, então quem assiste não se escuta de volta.</span><span lang="en">Whole screen, window or game, with sound, from 720p/30 up to 1440p/60. On Windows the PC audio is sent without the channel's voices, so viewers don't hear themselves back.</span></dd></div>
+        <div><dt><span lang="pt">Chat de voz</span><span lang="en">Voice chat</span></dt><dd><span lang="pt">Microfone aberto ou push-to-talk, volume por pessoa até 200%, anel verde em quem fala, ping e atraso de cada pessoa à vista.</span><span lang="en">Open mic or push-to-talk, per-person volume up to 200%, green ring on whoever is talking, each person's ping and delay on screen.</span></dd></div>
+        <div><dt><span lang="pt">Chat de texto</span><span lang="en">Text chat</span></dt><dd><span lang="pt">Histórico permanente com imagem, GIF e vídeo (até 25&nbsp;MB), reações, resposta com citação, editar e apagar, «está digitando».</span><span lang="en">Permanent history with images, GIFs and video (up to 25&nbsp;MB), reactions, quoted replies, edit and delete, typing indicator.</span></dd></div>
+        <div><dt><span lang="pt">Bot de música</span><span lang="en">Music bot</span></dt><dd><span lang="pt">O Bagre DJ toca a mesma música para o canal inteiro, no mesmo ponto, com fila, comandos e playlists. Cada aparelho toca localmente, então a música não entra no microfone nem na tela.</span><span lang="en">Bagre DJ plays the same song for the whole channel, in sync, with a queue, commands and playlists. Each device plays it locally, so music never leaks into the mic or the stream.</span></dd></div>
+        <div><dt>Webcam</dt><dd><span lang="pt">Sem tela no palco, as câmeras viram mosaico; com tela, ficam numa faixa embaixo dela.</span><span lang="en">With no screen on stage the cameras form a grid; with a screen, they sit in a strip below it.</span></dd></div>
+        <div><dt><span lang="pt">Atualização automática</span><span lang="en">Auto-update</span></dt><dd><span lang="pt">Windows e Android avisam a versão nova e se atualizam pelo próprio app, com o pacote assinado.</span><span lang="en">Windows and Android announce the new version and update from inside the app, with a signed package.</span></dd></div>
+        <div><dt><span lang="pt">App de Windows</span><span lang="en">Windows app</span></dt><dd><span lang="pt">Tecla global de falar e de mutar que funciona com o jogo em tela cheia, ícone na bandeja e abrir com o Windows.</span><span lang="en">Global push-to-talk and mute keys that work over a fullscreen game, tray icon and start with Windows.</span></dd></div>
+        <div><dt><span lang="pt">App de Android</span><span lang="en">Android app</span></dt><dd><span lang="pt">Fala, ouve, assiste e transmite a tela do celular, com a chamada seguindo com o app em segundo plano.</span><span lang="en">Talks, listens, watches and shares the phone screen, with the call staying up in the background.</span></dd></div>
+      </dl>
+    </section>
+
+    <section class="bloco" aria-labelledby="h-s">
+      <h2 id="h-s"><span lang="pt">Como é feito</span><span lang="en">How it's built</span></h2>
+      <table class="ficha">
+        <caption class="sr"><span lang="pt">Stack do BAGRENATION</span><span lang="en">BAGRENATION stack</span></caption>
+        <tbody>
+          <tr><th scope="row"><span lang="pt">Interface</span><span lang="en">Interface</span></th><td><span lang="pt">HTML, CSS e JavaScript puro, sem framework nem bundler. A mesma interface vai para os 3 apps.</span><span lang="en">Plain HTML, CSS and JavaScript, no framework or bundler. The same interface ships in all 3 apps.</span></td></tr>
+          <tr><th scope="row"><span lang="pt">Voz e tela</span><span lang="en">Voice and screen</span></th><td><span lang="pt">WebRTC ponto a ponto em malha. Voz Opus 48&nbsp;kHz estéreo, até 128&nbsp;kb/s, em pacotes de 10&nbsp;ms.</span><span lang="en">Peer-to-peer WebRTC mesh. Opus voice at 48&nbsp;kHz stereo, up to 128&nbsp;kb/s, in 10&nbsp;ms packets.</span></td></tr>
+          <tr><th scope="row"><span lang="pt">Servidor</span><span lang="en">Server</span></th><td><span lang="pt">Cloudflare Worker com Durable Object e SQLite, no plano grátis: chat, arquivos, membros, canais, fila de música e sinalização.</span><span lang="en">Cloudflare Worker with a Durable Object and SQLite, on the free plan: chat, files, members, channels, music queue and signaling.</span></td></tr>
+          <tr><th scope="row">Windows</th><td><span lang="pt">Tauri 2 com WebView2, em Rust: tecla global, bandeja, captura do som do PC e atualização assinada.</span><span lang="en">Tauri 2 with WebView2, in Rust: global keys, tray, PC audio capture and signed updates.</span></td></tr>
+          <tr><th scope="row">Android</th><td><span lang="pt">Capacitor 8 com código nativo em Java: captura de tela por serviço em primeiro plano e atualizador próprio.</span><span lang="en">Capacitor 8 with native Java: screen capture through a foreground service and its own updater.</span></td></tr>
+          <tr><th scope="row"><span lang="pt">Testes</span><span lang="en">Tests</span></th><td><span lang="pt">26 roteiros automáticos com Playwright: vários navegadores reais com microfone e tela simulados, na mesma sala de teste.</span><span lang="en">26 automated Playwright scripts: several real browsers with simulated mic and screen in the same test room.</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="bloco" aria-labelledby="h-d">
+      <h2 id="h-d"><span lang="pt">Decisões técnicas</span><span lang="en">Technical decisions</span></h2>
+      <ol class="decisoes">
+        <li><b><span lang="pt">Mídia direto entre as pessoas.</span><span lang="en">Media goes straight between people.</span></b> <span lang="pt">Sem servidor de mídia no meio, o atraso é o da rede entre os dois e o custo é zero. O preço é o tamanho da sala: a malha fica confortável até umas 8 pessoas, o que serve ao grupo.</span><span lang="en">With no media server in between, delay is just the network between two people and cost is zero. The trade-off is room size: the mesh is comfortable up to about 8 people, which fits the group.</span></li>
+        <li><b><span lang="pt">Voz e som da tela em conexões separadas.</span><span lang="en">Voice and stream audio on separate connections.</span></b> <span lang="pt">Dá para baixar o jogo sem baixar o amigo, e a voz tem prioridade na fila de envio.</span><span lang="en">You can turn the game down without turning your friend down, and voice gets priority in the send queue.</span></li>
+        <li><b><span lang="pt">Uma interface, três apps.</span><span lang="en">One interface, three apps.</span></b> <span lang="pt">O build copia o site para dentro do app de Windows e do Android. Não existe segunda cópia do código, então cada versão sai igual nas três.</span><span lang="en">The build copies the website into the Windows and Android apps. There is no second copy of the code, so every release is the same on all three.</span></li>
+        <li><b><span lang="pt">Entrar sem conta, mas só com convite.</span><span lang="en">No account, invite only.</span></b> <span lang="pt">Cada aparelho gera uma chave e o servidor guarda só o resumo dela. O convite libera o aparelho e o dono pode tirar alguém da sala.</span><span lang="en">Each device creates a key and the server stores only its hash. An invite unlocks the device and the owner can remove someone.</span></li>
+        <li><b><span lang="pt">Música tocada em cada aparelho.</span><span lang="en">Music played on each device.</span></b> <span lang="pt">O servidor guarda só a fila e o ponto da música; quem entra no meio cai no trecho certo e um desvio de mais de 1 segundo se acerta sozinho.</span><span lang="en">The server keeps only the queue and position; anyone joining mid-song lands in the right spot and a drift above 1 second fixes itself.</span></li>
+      </ol>
+    </section>
+
+    <section class="bloco priv" aria-labelledby="h-v">
+      <h2 id="h-v"><span lang="pt">Sobre esta demonstração</span><span lang="en">About this demo</span></h2>
+      <p><span lang="pt">O servidor do grupo é fechado. A demonstração acima é uma cópia da interface com a sala, os nomes e as mensagens inventados. A página proíbe qualquer conexão de rede, então nada do que você digita sai daqui. Não há link para o servidor real nem convite nesta página.</span><span lang="en">The group's server is closed. The demo above is a copy of the interface with an invented room, names and messages. The page blocks every network connection, so nothing you type leaves it. There is no link to the real server and no invite on this page.</span></p>
+    </section>
+
+    <p class="fim"><a class="btn" href="../../index.html#desenvolvimento"><span lang="pt">Voltar ao portfólio</span><span lang="en">Back to the portfolio</span></a></p>
+  </div>
+</main>
+<script src="case.js?v=s2569" defer></script>
+</body>
+</html>

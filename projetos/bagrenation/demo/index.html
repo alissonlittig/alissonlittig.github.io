@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BAGRENATION · demonstração com dados fictícios</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Demonstração local da interface do BAGRENATION: sala fictícia, sem conexão com servidor.">
+<meta name="theme-color" content="#07040f">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self' blob: mediastream:; connect-src 'self'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="fonts/vt323-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="style.css?v=s2569">
+</head>
+<body>
+<div class="demo-aviso" role="note" title="Demonstração: sala e pessoas fictícias, sem conexão com servidor"><b>Demo</b> dados fictícios<span class="longo"> · sem servidor</span><button type="button" class="demo-x" aria-label="Fechar aviso">×</button></div>
+
+
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-cast" viewBox="0 0 16 16"><path d="M1 1h14v1h-14zM1 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM8 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM7 4h3v1h-3zM14 4h1v1h-1zM1 5h1v1h-1zM6 5h5v1h-5zM14 5h1v1h-1zM1 6h1v1h-1zM8 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM8 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h14v1h-14zM5 11h6v1h-6zM7 12h2v1h-2zM5 13h6v1h-6z"></path></symbol>
+  <symbol id="i-cam" viewBox="0 0 16 16"><path d="M1 3h9v1h-9zM1 4h9v1h-9zM14 4h1v1h-1zM1 5h9v1h-9zM12 5h3v1h-3zM1 6h9v1h-9zM11 6h4v1h-4zM1 7h14v1h-14zM1 8h14v1h-14zM1 9h9v1h-9zM11 9h4v1h-4zM1 10h9v1h-9zM12 10h3v1h-3zM1 11h9v1h-9zM14 11h1v1h-1zM1 12h9v1h-9z"></path></symbol>
+  <symbol id="i-cam-off" viewBox="0 0 16 16"><path d="M14 1h1v1h-1zM13 2h2v1h-2zM1 3h8v1h-8zM12 3h2v1h-2zM1 4h8v1h-8zM11 4h2v1h-2zM14 4h1v1h-1zM1 5h7v1h-7zM10 5h2v1h-2zM14 5h1v1h-1zM1 6h6v1h-6zM9 6h2v1h-2zM12 6h3v1h-3zM1 7h5v1h-5zM8 7h2v1h-2zM11 7h4v1h-4zM1 8h4v1h-4zM7 8h2v1h-2zM11 8h4v1h-4zM1 9h3v1h-3zM6 9h2v1h-2zM10 9h1v1h-1zM12 9h3v1h-3zM1 10h2v1h-2zM5 10h2v1h-2zM9 10h2v1h-2zM13 10h2v1h-2zM1 11h1v1h-1zM4 11h2v1h-2zM8 11h3v1h-3zM14 11h1v1h-1zM3 12h2v1h-2zM7 12h4v1h-4zM2 13h2v1h-2zM2 14h1v1h-1z"></path></symbol>
+  <symbol id="i-caret" viewBox="0 0 16 16"><path d="M7 5h2v1h-2zM6 6h4v1h-4zM5 7h6v1h-6zM4 8h8v1h-8zM3 9h10v1h-10zM2 10h12v1h-12z"></path></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2 3h12v2h-12zM2 7h12v2h-12zM2 11h12v2h-12z"></path></symbol>
+  <symbol id="i-stop" viewBox="0 0 16 16"><path d="M1 1h14v1h-14zM1 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM6 4h4v1h-4zM14 4h1v1h-1zM1 5h1v1h-1zM6 5h4v1h-4zM14 5h1v1h-1zM1 6h1v1h-1zM6 6h4v1h-4zM14 6h1v1h-1zM1 7h1v1h-1zM6 7h4v1h-4zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h14v1h-14zM5 11h6v1h-6zM7 12h2v1h-2zM5 13h6v1h-6z"></path></symbol>
+  <symbol id="i-djstop" viewBox="0 0 16 16"><path d="M3 3h10v10h-10z"></path></symbol>
+  <symbol id="i-vol" viewBox="0 0 16 16"><path d="M7 1h1v1h-1zM6 2h2v1h-2zM13 2h1v1h-1zM5 3h3v1h-3zM10 3h1v1h-1zM14 3h1v1h-1zM1 4h7v1h-7zM11 4h1v1h-1zM14 4h1v1h-1zM1 5h7v1h-7zM11 5h1v1h-1zM14 5h1v1h-1zM1 6h7v1h-7zM11 6h1v1h-1zM14 6h1v1h-1zM1 7h7v1h-7zM11 7h1v1h-1zM14 7h1v1h-1zM1 8h7v1h-7zM11 8h1v1h-1zM14 8h1v1h-1zM1 9h7v1h-7zM11 9h1v1h-1zM14 9h1v1h-1zM5 10h3v1h-3zM10 10h1v1h-1zM14 10h1v1h-1zM6 11h2v1h-2zM13 11h1v1h-1zM7 12h1v1h-1z"></path></symbol>
+  <symbol id="i-mute" viewBox="0 0 16 16"><path d="M7 1h1v1h-1zM6 2h2v1h-2zM5 3h3v1h-3zM1 4h7v1h-7zM1 5h7v1h-7zM9 5h1v1h-1zM13 5h1v1h-1zM1 6h7v1h-7zM10 6h1v1h-1zM12 6h1v1h-1zM1 7h7v1h-7zM11 7h1v1h-1zM1 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM1 9h7v1h-7zM9 9h1v1h-1zM13 9h1v1h-1zM5 10h3v1h-3zM6 11h2v1h-2zM7 12h1v1h-1z"></path></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><path d="M1 1h9v1h-9zM1 2h1v1h-1zM9 2h1v1h-1zM1 3h1v1h-1zM9 3h1v1h-1zM1 4h1v1h-1zM6 4h9v1h-9zM1 5h1v1h-1zM6 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM6 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM6 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM6 8h1v1h-1zM14 8h1v1h-1zM1 9h6v1h-6zM14 9h1v1h-1zM6 10h1v1h-1zM14 10h1v1h-1zM6 11h1v1h-1zM14 11h1v1h-1zM6 12h9v1h-9z"></path></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M14 2h1v1h-1zM13 3h2v1h-2zM12 4h2v1h-2zM11 5h2v1h-2zM1 6h1v1h-1zM10 6h2v1h-2zM1 7h2v1h-2zM9 7h2v1h-2zM2 8h2v1h-2zM8 8h2v1h-2zM3 9h2v1h-2zM7 9h2v1h-2zM4 10h4v1h-4zM5 11h2v1h-2z"></path></symbol>
+  <symbol id="i-people" viewBox="0 0 16 16"><path d="M4 1h3v1h-3zM3 2h5v1h-5zM11 2h2v1h-2zM3 3h5v1h-5zM10 3h4v1h-4zM3 4h5v1h-5zM10 4h4v1h-4zM4 5h3v1h-3zM11 5h2v1h-2zM2 7h7v1h-7zM10 7h4v1h-4zM1 8h9v1h-9zM11 8h4v1h-4zM1 9h9v1h-9zM11 9h4v1h-4zM1 10h9v1h-9zM11 10h4v1h-4z"></path></symbol>
+  <symbol id="i-full" viewBox="0 0 16 16"><path d="M1 1h5v1h-5zM10 1h5v1h-5zM1 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM1 13h1v1h-1zM14 13h1v1h-1zM1 14h5v1h-5zM10 14h5v1h-5z"></path></symbol>
+  <symbol id="i-full-exit" viewBox="0 0 16 16"><path d="M5 2h2v5h-5v-2h3zM9 2h2v3h3v2h-5zM2 9h5v5h-2v-3h-3zM9 9h5v2h-3v3h-2z"></path></symbol>
+  <symbol id="i-pip" viewBox="0 0 16 16"><path d="M1 1h14v1h-14zM1 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM7 6h6v1h-6zM14 6h1v1h-1zM1 7h1v1h-1zM7 7h6v1h-6zM14 7h1v1h-1zM1 8h1v1h-1zM7 8h6v1h-6zM14 8h1v1h-1zM1 9h1v1h-1zM7 9h6v1h-6zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h14v1h-14z"></path></symbol>
+  <symbol id="i-focus" viewBox="0 0 16 16"><path d="M1 1h14v1h-14zM1 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h14v1h-14zM1 10h3v1h-3zM6 10h4v1h-4zM12 10h3v1h-3zM1 11h3v1h-3zM6 11h4v1h-4zM12 11h3v1h-3z"></path></symbol>
+  <symbol id="i-leave" viewBox="0 0 16 16"><path d="M4 3h8v1h-8zM2 4h12v1h-12zM1 5h3v1h-3zM6 5h4v1h-4zM12 5h3v1h-3zM1 6h2v1h-2zM7 6h2v1h-2zM13 6h2v1h-2zM1 7h2v1h-2zM13 7h2v1h-2zM1 8h4v1h-4zM11 8h4v1h-4zM1 9h4v1h-4zM11 9h4v1h-4z"></path></symbol>
+  <symbol id="i-close" viewBox="0 0 16 16"><path d="M2 2h2v1h-2zM12 2h2v1h-2zM3 3h2v1h-2zM11 3h2v1h-2zM4 4h2v1h-2zM10 4h2v1h-2zM5 5h2v1h-2zM9 5h2v1h-2zM6 6h4v1h-4zM7 7h2v1h-2zM6 8h4v1h-4zM5 9h2v1h-2zM9 9h2v1h-2zM4 10h2v1h-2zM10 10h2v1h-2zM3 11h2v1h-2zM11 11h2v1h-2zM2 12h2v1h-2zM12 12h2v1h-2z"></path></symbol>
+  <symbol id="i-send" viewBox="0 0 16 16"><path d="M1 1h2v1h-2zM1 2h4v1h-4zM1 3h6v1h-6zM2 4h7v1h-7zM2 5h9v1h-9zM3 6h10v1h-10zM3 7h12v1h-12zM3 8h10v1h-10zM2 9h9v1h-9zM2 10h7v1h-7zM1 11h6v1h-6zM1 12h4v1h-4zM1 13h2v1h-2z"></path></symbol>
+  <symbol id="i-eye" viewBox="0 0 16 16"><path d="M5 3h6v1h-6zM3 4h2v1h-2zM11 4h2v1h-2zM2 5h1v1h-1zM7 5h2v1h-2zM13 5h1v1h-1zM1 6h1v1h-1zM6 6h4v1h-4zM14 6h1v1h-1zM1 7h1v1h-1zM6 7h4v1h-4zM14 7h1v1h-1zM2 8h1v1h-1zM7 8h2v1h-2zM13 8h1v1h-1zM3 9h2v1h-2zM11 9h2v1h-2zM5 10h6v1h-6z"></path></symbol>
+  <symbol id="i-swap" viewBox="0 0 16 16"><path d="M10 1h1v1h-1zM10 2h2v1h-2zM1 3h13v1h-13zM10 4h2v1h-2zM10 5h1v1h-1zM5 8h1v1h-1zM4 9h2v1h-2zM2 10h13v1h-13zM4 11h2v1h-2zM5 12h1v1h-1z"></path></symbol>
+  <symbol id="i-sliders" viewBox="0 0 16 16"><path d="M9 1h2v1h-2zM1 2h7v1h-7zM9 2h2v1h-2zM12 2h3v1h-3zM1 3h7v1h-7zM9 3h2v1h-2zM12 3h3v1h-3zM9 4h2v1h-2zM5 7h2v1h-2zM1 8h3v1h-3zM5 8h2v1h-2zM8 8h7v1h-7zM1 9h3v1h-3zM5 9h2v1h-2zM8 9h7v1h-7zM5 10h2v1h-2z"></path></symbol>
+  <symbol id="i-headset" viewBox="0 0 16 16"><path d="M5 1h6v1h-6zM3 2h2v1h-2zM11 2h2v1h-2zM2 3h1v1h-1zM13 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h4v1h-4zM11 7h4v1h-4zM1 8h4v1h-4zM11 8h4v1h-4zM1 9h4v1h-4zM11 9h4v1h-4zM1 10h4v1h-4zM11 10h4v1h-4zM1 11h4v1h-4zM11 11h4v1h-4z"></path></symbol>
+  <symbol id="i-headset-off" viewBox="0 0 16 16"><path d="M15 0h1v1h-1zM5 1h6v1h-6zM14 1h1v1h-1zM3 2h2v1h-2zM11 2h2v1h-2zM2 3h1v1h-1zM12 3h1v1h-1zM1 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM9 6h1v1h-1zM14 6h1v1h-1zM1 7h4v1h-4zM8 7h1v1h-1zM11 7h4v1h-4zM1 8h4v1h-4zM7 8h1v1h-1zM11 8h4v1h-4zM1 9h4v1h-4zM6 9h1v1h-1zM11 9h4v1h-4zM1 10h4v1h-4zM11 10h4v1h-4zM1 11h5v1h-5zM11 11h4v1h-4zM0 12h1v1h-1z"></path></symbol>
+  <symbol id="i-help" viewBox="0 0 16 16"><path d="M5 1h6v1h-6zM4 2h2v1h-2zM10 2h2v1h-2zM4 3h2v1h-2zM10 3h2v1h-2zM10 4h2v1h-2zM9 5h2v1h-2zM8 6h2v1h-2zM7 7h2v1h-2zM7 8h2v1h-2zM7 10h2v1h-2zM7 11h2v1h-2z"></path></symbol>
+  <symbol id="i-enter" viewBox="0 0 16 16"><path d="M9 1h6v1h-6zM9 2h1v1h-1zM14 2h1v1h-1zM5 3h1v1h-1zM9 3h1v1h-1zM14 3h1v1h-1zM5 4h2v1h-2zM9 4h1v1h-1zM14 4h1v1h-1zM1 5h9v1h-9zM14 5h1v1h-1zM1 6h9v1h-9zM14 6h1v1h-1zM5 7h2v1h-2zM9 7h1v1h-1zM14 7h1v1h-1zM5 8h1v1h-1zM9 8h1v1h-1zM14 8h1v1h-1zM9 9h1v1h-1zM14 9h1v1h-1zM9 10h6v1h-6z"></path></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M9 3h1v1h-1zM9 4h2v1h-2zM9 5h3v1h-3zM1 6h12v1h-12zM1 7h13v1h-13zM1 8h12v1h-12zM9 9h3v1h-3zM9 10h2v1h-2zM9 11h1v1h-1z"></path></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M6 2h3v1h-3zM6 3h3v1h-3zM6 4h3v1h-3zM1 5h13v1h-13zM1 6h13v1h-13zM1 7h13v1h-13zM6 8h3v1h-3zM6 9h3v1h-3zM6 10h3v1h-3z"></path></symbol>
+  <symbol id="i-chat" viewBox="0 0 16 16"><path d="M1 1h14v1h-14zM1 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM4 3h2v1h-2zM7 3h2v1h-2zM10 3h2v1h-2zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h6v1h-6zM8 6h7v1h-7zM6 7h1v1h-1zM8 7h1v1h-1zM6 8h2v1h-2zM6 9h1v1h-1z"></path></symbol>
+  <symbol id="i-coin" viewBox="0 0 16 16"><path d="M5 1h6v1h-6zM3 2h2v1h-2zM11 2h2v1h-2zM2 3h1v1h-1zM6 3h4v1h-4zM13 3h1v1h-1zM2 4h1v1h-1zM5 4h2v1h-2zM9 4h2v1h-2zM13 4h1v1h-1zM1 5h1v1h-1zM5 5h2v1h-2zM14 5h1v1h-1zM1 6h1v1h-1zM5 6h2v1h-2zM14 6h1v1h-1zM1 7h1v1h-1zM5 7h2v1h-2zM9 7h2v1h-2zM14 7h1v1h-1zM2 8h1v1h-1zM6 8h4v1h-4zM13 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM3 10h2v1h-2zM11 10h2v1h-2zM5 11h6v1h-6z"></path></symbol>
+  <symbol id="i-mic" viewBox="0 0 16 16"><path d="M6 1h4v1h-4zM5 2h6v1h-6zM5 3h6v1h-6zM5 4h6v1h-6zM5 5h6v1h-6zM5 6h6v1h-6zM3 7h1v1h-1zM5 7h6v1h-6zM12 7h1v1h-1zM3 8h1v1h-1zM6 8h4v1h-4zM12 8h1v1h-1zM4 9h1v1h-1zM11 9h1v1h-1zM5 10h6v1h-6zM7 11h2v1h-2zM7 12h2v1h-2zM5 13h6v1h-6z"></path></symbol>
+  <symbol id="i-mic-off" viewBox="0 0 16 16"><path d="M14 0h1v1h-1zM6 1h4v1h-4zM13 1h1v1h-1zM5 2h6v1h-6zM12 2h1v1h-1zM5 3h5v1h-5zM11 3h1v1h-1zM5 4h4v1h-4zM10 4h1v1h-1zM5 5h3v1h-3zM9 5h1v1h-1zM11 5h1v1h-1zM5 6h2v1h-2zM8 6h1v1h-1zM10 6h2v1h-2zM3 7h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM9 7h3v1h-3zM13 7h1v1h-1zM3 8h1v1h-1zM6 8h1v1h-1zM8 8h3v1h-3zM13 8h1v1h-1zM4 9h2v1h-2zM11 9h1v1h-1zM4 10h1v1h-1zM6 10h5v1h-5zM3 11h1v1h-1zM7 11h2v1h-2zM2 12h1v1h-1zM7 12h2v1h-2zM1 13h1v1h-1zM5 13h6v1h-6z"></path></symbol>
+  <symbol id="i-gear" viewBox="0 0 16 16"><path d="M6 1h4v1h-4zM2 2h2v1h-2zM6 2h4v1h-4zM12 2h2v1h-2zM2 3h12v1h-12zM3 4h10v1h-10zM1 5h4v1h-4zM11 5h4v1h-4zM1 6h3v1h-3zM12 6h3v1h-3zM1 7h3v1h-3zM7 7h2v1h-2zM12 7h3v1h-3zM1 8h3v1h-3zM7 8h2v1h-2zM12 8h3v1h-3zM1 9h3v1h-3zM12 9h3v1h-3zM1 10h4v1h-4zM11 10h4v1h-4zM3 11h10v1h-10zM2 12h12v1h-12zM2 13h2v1h-2zM6 13h4v1h-4zM12 13h2v1h-2zM6 14h4v1h-4z"></path></symbol>
+  <symbol id="i-chat-off" viewBox="0 0 16 16"><path d="M15 0h1v1h-1zM1 1h12v1h-12zM14 1h1v1h-1zM1 2h1v1h-1zM12 2h1v1h-1zM1 3h1v1h-1zM4 3h2v1h-2zM7 3h2v1h-2zM11 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM9 5h1v1h-1zM14 5h1v1h-1zM1 6h6v1h-6zM8 6h1v1h-1zM10 6h5v1h-5zM6 7h2v1h-2zM5 8h3v1h-3zM4 9h1v1h-1zM6 9h1v1h-1zM3 10h1v1h-1zM2 11h1v1h-1zM1 12h1v1h-1z"></path></symbol>
+  <symbol id="i-reply" viewBox="0 0 16 16"><path d="M5 2h1v1h-1zM4 3h2v1h-2zM3 4h11v1h-11zM2 5h12v1h-12zM3 6h3v1h-3zM13 6h2v1h-2zM4 7h2v1h-2zM14 7h1v1h-1zM5 8h1v1h-1zM14 8h1v1h-1zM14 9h1v1h-1zM14 10h1v1h-1zM14 11h1v1h-1z"></path></symbol>
+  <symbol id="i-smile" viewBox="0 0 16 16"><path d="M5 1h6v1h-6zM3 2h2v1h-2zM11 2h2v1h-2zM2 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM5 4h2v1h-2zM9 4h2v1h-2zM13 4h1v1h-1zM1 5h1v1h-1zM5 5h2v1h-2zM9 5h2v1h-2zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM11 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM5 9h1v1h-1zM10 9h1v1h-1zM14 9h1v1h-1zM2 10h1v1h-1zM6 10h4v1h-4zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM3 12h2v1h-2zM11 12h2v1h-2zM5 13h6v1h-6z"></path></symbol>
+  <symbol id="i-trash" viewBox="0 0 16 16"><path d="M6 1h4v1h-4zM6 2h1v1h-1zM9 2h1v1h-1zM2 3h12v1h-12zM2 4h12v1h-12zM3 5h1v1h-1zM12 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM7 6h2v1h-2zM10 6h1v1h-1zM12 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM7 7h2v1h-2zM10 7h1v1h-1zM12 7h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM7 8h2v1h-2zM10 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h2v1h-2zM10 9h1v1h-1zM12 9h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM7 10h2v1h-2zM10 10h1v1h-1zM12 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM3 12h10v1h-10z"></path></symbol>
+  <symbol id="i-pencil" viewBox="0 0 16 16"><path d="M11 1h2v1h-2zM10 2h4v1h-4zM9 3h2v1h-2zM12 3h2v1h-2zM8 4h2v1h-2zM11 4h2v1h-2zM7 5h2v1h-2zM10 5h2v1h-2zM6 6h2v1h-2zM9 6h2v1h-2zM5 7h2v1h-2zM8 7h2v1h-2zM4 8h2v1h-2zM7 8h2v1h-2zM3 9h1v1h-1zM5 9h3v1h-3zM3 10h1v1h-1zM6 10h1v1h-1zM2 11h4v1h-4z"></path></symbol>
+  <symbol id="i-hash" viewBox="0 0 16 16"><path d="M4 1h2v1h-2zM10 1h2v1h-2zM4 2h2v1h-2zM10 2h2v1h-2zM2 3h12v1h-12zM2 4h12v1h-12zM3 5h2v1h-2zM9 5h2v1h-2zM3 6h2v1h-2zM9 6h2v1h-2zM3 7h2v1h-2zM9 7h2v1h-2zM2 8h12v1h-12zM2 9h12v1h-12zM2 10h2v1h-2zM8 10h2v1h-2zM2 11h2v1h-2zM8 11h2v1h-2zM2 12h2v1h-2zM8 12h2v1h-2z"></path></symbol>
+  <symbol id="i-image" viewBox="0 0 16 16"><path d="M1 1h14v1h-14zM1 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM4 3h2v1h-2zM14 3h1v1h-1zM1 4h1v1h-1zM4 4h2v1h-2zM14 4h1v1h-1zM1 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM10 6h3v1h-3zM14 6h1v1h-1zM1 7h1v1h-1zM5 7h1v1h-1zM9 7h4v1h-4zM14 7h1v1h-1zM1 8h1v1h-1zM4 8h3v1h-3zM8 8h5v1h-5zM14 8h1v1h-1zM1 9h1v1h-1zM3 9h10v1h-10zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h14v1h-14z"></path></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M4 1h2v1h-2zM4 2h4v1h-4zM4 3h6v1h-6zM4 4h8v1h-8zM4 5h10v1h-10zM4 6h12v1h-12zM4 7h12v1h-12zM4 8h10v1h-10zM4 9h8v1h-8zM4 10h6v1h-6zM4 11h4v1h-4zM4 12h2v1h-2z"></path></symbol>
+  <symbol id="i-pause" viewBox="0 0 16 16"><path d="M3 1h4v1h-4zM9 1h4v1h-4zM3 2h4v1h-4zM9 2h4v1h-4zM3 3h4v1h-4zM9 3h4v1h-4zM3 4h4v1h-4zM9 4h4v1h-4zM3 5h4v1h-4zM9 5h4v1h-4zM3 6h4v1h-4zM9 6h4v1h-4zM3 7h4v1h-4zM9 7h4v1h-4zM3 8h4v1h-4zM9 8h4v1h-4zM3 9h4v1h-4zM9 9h4v1h-4zM3 10h4v1h-4zM9 10h4v1h-4zM3 11h4v1h-4zM9 11h4v1h-4zM3 12h4v1h-4zM9 12h4v1h-4z"></path></symbol>
+  <symbol id="i-next" viewBox="0 0 16 16"><path d="M2 1h2v1h-2zM11 1h2v1h-2zM2 2h4v1h-4zM11 2h2v1h-2zM2 3h6v1h-6zM11 3h2v1h-2zM2 4h8v1h-8zM11 4h2v1h-2zM2 5h10v1h-10zM2 6h11v1h-11zM2 7h11v1h-11zM2 8h10v1h-10zM2 9h8v1h-8zM11 9h2v1h-2zM2 10h6v1h-6zM11 10h2v1h-2zM2 11h4v1h-4zM11 11h2v1h-2zM2 12h2v1h-2zM11 12h2v1h-2z"></path></symbol>
+  <symbol id="i-prev" viewBox="0 0 16 16"><path d="M3 1h2v1h-2zM12 1h2v1h-2zM3 2h2v1h-2zM10 2h4v1h-4zM3 3h2v1h-2zM8 3h6v1h-6zM3 4h2v1h-2zM6 4h8v1h-8zM4 5h10v1h-10zM3 6h11v1h-11zM3 7h11v1h-11zM4 8h10v1h-10zM3 9h2v1h-2zM6 9h8v1h-8zM3 10h2v1h-2zM8 10h6v1h-6zM3 11h2v1h-2zM10 11h4v1h-4zM3 12h2v1h-2zM12 12h2v1h-2z"></path></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 16 16"><path d="M11 1h1v1h-1zM2 2h3v1h-3zM11 2h2v1h-2zM5 3h1v1h-1zM9 3h5v1h-5zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h2v1h-2zM7 5h1v1h-1zM11 5h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM5 7h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM2 8h3v1h-3zM10 8h4v1h-4zM12 9h1v1h-1z"></path></symbol>
+  <symbol id="i-loop" viewBox="0 0 16 16"><path d="M10 1h1v1h-1zM3 2h8v1h-8zM2 3h1v1h-1zM10 3h1v1h-1zM2 4h1v1h-1zM2 5h1v1h-1zM12 5h1v1h-1zM2 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM12 7h1v1h-1zM5 8h1v1h-1zM12 8h1v1h-1zM5 9h1v1h-1zM13 9h1v1h-1zM5 10h9v1h-9zM5 11h1v1h-1z"></path></symbol>
+  <symbol id="i-note" viewBox="0 0 16 16"><path d="M7 1h8v1h-8zM7 2h8v1h-8zM7 3h2v1h-2zM13 3h2v1h-2zM7 4h2v1h-2zM13 4h2v1h-2zM7 5h2v1h-2zM13 5h2v1h-2zM7 6h2v1h-2zM13 6h2v1h-2zM7 7h2v1h-2zM13 7h2v1h-2zM4 8h4v1h-4zM11 8h4v1h-4zM3 9h5v1h-5zM10 9h5v1h-5zM3 10h5v1h-5zM10 10h5v1h-5zM4 11h3v1h-3zM11 11h3v1h-3z"></path></symbol>
+  <symbol id="mark" viewBox="0 0 1024 1024"><g shape-rendering="geometricPrecision"><defs><linearGradient id="mk-gPeq" x1="600" y1="280" x2="300" y2="700" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1CF4F2"></stop><stop offset="0.55" stop-color="#14B4D2"></stop><stop offset="1" stop-color="#1A5AAA"></stop></linearGradient></defs><g transform="translate(512 512) scale(1.16) translate(-525.5 -518.5)"><path d="M 356 732 C 376 750 404 766 436 774 C 486 786 548 742 592 676" fill="none" stroke="#000" stroke-width="56.0" stroke-linecap="round"></path><path d="M 908 650 C 920 680 948 740 884 786" fill="none" stroke="#000" stroke-width="56.0" stroke-linecap="round"></path><path d="M 684 704 C 680 764 640 816 572 830" fill="none" stroke="#000" stroke-width="56.0" stroke-linecap="round"></path><path d="M 838 690 C 862 744 852 806 800 852" fill="none" stroke="#000" stroke-width="56.0" stroke-linecap="round"></path><path d="M 356 732 C 376 750 404 766 436 774 C 486 786 548 742 592 676" fill="none" stroke="#F7C82A" stroke-width="40.0" stroke-linecap="round"></path><path d="M 908 650 C 920 680 948 740 884 786" fill="none" stroke="#F7C82A" stroke-width="40.0" stroke-linecap="round"></path><path d="M 684 704 C 680 764 640 816 572 830" fill="none" stroke="#F7C82A" stroke-width="40.0" stroke-linecap="round"></path><path d="M 838 690 C 862 744 852 806 800 852" fill="none" stroke="#F7C82A" stroke-width="40.0" stroke-linecap="round"></path><path d="M 340 170 C 424 170 498 200 536 256 C 476 262 418 270 362 278 C 362 240 356 204 340 170 Z" fill="#16A6CC" stroke="#000" stroke-width="10" paint-order="stroke"></path><path d="M 124 690 C 92 560 150 420 262 344 C 352 286 470 272 560 282 C 680 294 790 350 836 418 L 874 548 C 884 566 892 584 892 602 C 900 616 906 632 908 650 C 904 641 898 634 888 630 C 852 618 740 618 662 630 C 628 636 606 655 592 676 C 578 684 562 690 546 694 C 510 690 476 680 452 668 C 430 668 414 664 404 660 C 392 640 380 622 368 604 C 352 596 338 588 328 584 L 238 572 Z" fill="url(#mk-gPeq)" stroke="#000" stroke-width="16" paint-order="stroke"></path><path d="M 472 366 C 398 410 366 510 386 596 C 396 636 420 658 452 670 C 428 650 410 620 404 588 C 392 512 414 430 472 366 Z" fill="#000" stroke="#000" stroke-width="22" stroke-linejoin="round"></path><path d="M 600 640 C 700 628 850 630 902 650" fill="none" stroke="#000" stroke-width="26" stroke-linecap="round"></path><path d="M 550 413 L 888 413 Q 912 413 912 437 L 912 540 Q 912 564 888 564 L 822 564 L 802 541 L 742 541 L 722 564 L 550 564 Q 526 564 526 540 L 526 437 Q 526 413 550 413 Z M 488 432 L 548 432 L 548 546 L 488 546 Q 462 546 462 520 L 462 458 Q 462 432 488 432 Z" fill="#000" stroke="#000" stroke-width="22" stroke-linejoin="round"></path><path d="M 560 433 L 880 433 Q 897 433 897 450 L 897 527 Q 897 543 881 543 L 828 543 L 808 521 L 735 521 L 715 543 L 560 543 Q 543 543 543 526 L 543 450 Q 543 433 560 433 Z" fill="#FFD60A"></path></g></g></symbol>
+  <symbol id="av-bagre" data-g="Bagres" viewBox="0 0 16 16"><path fill="#ff2bd6" d="M0 0h16v16H0z"></path><path fill="#07040f" d="M4 2h8v1h-8zM2 3h2v1h-2zM12 3h2v1h-2zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM6 5h7v1h-7zM14 5h1v1h-1zM1 6h1v1h-1zM5 6h1v1h-1zM13 6h2v1h-2zM1 7h1v1h-1zM5 7h1v1h-1zM13 7h2v1h-2zM1 8h1v1h-1zM6 8h7v1h-7zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM8 10h6v1h-6zM2 11h6v1h-6zM13 11h1v1h-1zM7 12h6v1h-6z"></path><path fill="#13b5c9" d="M4 3h8v1h-8zM2 4h2v1h-2zM6 4h8v1h-8zM2 5h4v1h-4zM13 5h1v1h-1zM2 6h3v1h-3zM2 7h3v1h-3zM2 8h4v1h-4zM13 8h1v1h-1zM6 9h8v1h-8z"></path><path fill="#7ef4ff" d="M4 4h2v1h-2z"></path><path fill="#d8fbff" d="M2 9h4v1h-4zM2 10h6v1h-6zM8 11h5v1h-5z"></path><path fill="#ffe600" d="M6 6h4v1h-4zM12 6h1v1h-1zM6 7h7v1h-7z"></path><path fill="#fffbd0" d="M10 6h2v1h-2z"></path><path fill="#ffe600" d="M14 10h1v1h-1zM14 11h1v1h-1zM13 12h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM8 14h1v1h-1zM12 14h1v1h-1z"></path></symbol>
+  <symbol id="av-bagre-dj" data-g="Bagres" viewBox="0 0 16 16"><path fill="#00f0ff" d="M0 0h16v16H0z"></path><path fill="#07040f" d="M3 1h10v1h-10zM2 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM12 3h2v1h-2zM0 4h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM0 5h1v1h-1zM3 5h1v1h-1zM6 5h7v1h-7zM14 5h1v1h-1zM0 6h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM13 6h2v1h-2zM0 7h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM13 7h2v1h-2zM1 8h2v1h-2zM6 8h7v1h-7zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM8 10h6v1h-6zM2 11h6v1h-6zM13 11h1v1h-1zM7 12h6v1h-6z"></path><path fill="#ff2bd6" d="M4 3h8v1h-8zM6 4h8v1h-8zM4 5h2v1h-2zM13 5h1v1h-1zM4 6h1v1h-1zM4 7h1v1h-1zM3 8h3v1h-3zM13 8h1v1h-1zM6 9h8v1h-8z"></path><path fill="#00f0ff" d="M10 6h2v1h-2z"></path><path fill="#2a2160" d="M6 6h4v1h-4zM12 6h1v1h-1zM6 7h7v1h-7z"></path><path fill="#f4f0ff" d="M4 4h2v1h-2zM2 9h4v1h-4zM2 10h6v1h-6zM14 10h1v1h-1zM8 11h5v1h-5zM14 11h1v1h-1zM13 12h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM8 14h1v1h-1zM12 14h1v1h-1z"></path><path fill="#a9a2d6" d="M1 5h1v1h-1zM1 6h1v1h-1z"></path><path fill="#4a4470" d="M3 2h10v1h-10zM2 3h1v1h-1zM1 4h2v1h-2zM2 5h1v1h-1zM2 6h1v1h-1zM1 7h2v1h-2z"></path></symbol>
+  <symbol id="av-bagre-rei" data-g="Bagres" viewBox="0 0 16 16"><path fill="#7b2dff" d="M0 0h16v16H0z"></path><path fill="#07040f" d="M11 2h1v1h-1zM2 3h2v1h-2zM12 3h2v1h-2zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM6 5h7v1h-7zM14 5h1v1h-1zM1 6h1v1h-1zM5 6h1v1h-1zM13 6h2v1h-2zM1 7h1v1h-1zM5 7h1v1h-1zM13 7h2v1h-2zM1 8h1v1h-1zM6 8h7v1h-7zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM8 10h6v1h-6zM2 11h6v1h-6zM13 11h1v1h-1zM7 12h6v1h-6z"></path><path fill="#ffe600" d="M4 3h8v1h-8zM2 4h2v1h-2zM6 4h8v1h-8zM2 5h4v1h-4zM13 5h1v1h-1zM2 6h3v1h-3zM2 7h3v1h-3zM2 8h4v1h-4zM13 8h1v1h-1zM6 9h8v1h-8z"></path><path fill="#fffbd0" d="M4 4h2v1h-2zM2 9h4v1h-4zM2 10h6v1h-6zM8 11h5v1h-5z"></path><path fill="#ff3355" d="M4 2h1v1h-1zM9 2h1v1h-1zM6 6h4v1h-4zM12 6h1v1h-1zM6 7h7v1h-7z"></path><path fill="#ff8a1f" d="M3 0h1v1h-1zM6 0h2v1h-2zM10 0h1v1h-1zM3 1h8v1h-8zM3 2h1v1h-1zM5 2h4v1h-4zM10 2h1v1h-1zM14 10h1v1h-1zM14 11h1v1h-1zM13 12h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM8 14h1v1h-1zM12 14h1v1h-1z"></path><path fill="#f4f0ff" d="M10 6h2v1h-2z"></path></symbol>
+  <symbol id="av-bagre-toxico" data-g="Bagres" viewBox="0 0 16 16"><path fill="#1a1433" d="M0 0h16v16H0z"></path><path fill="#07040f" d="M4 2h8v1h-8zM2 3h2v1h-2zM12 3h2v1h-2zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM6 5h7v1h-7zM14 5h1v1h-1zM1 6h1v1h-1zM5 6h1v1h-1zM13 6h2v1h-2zM1 7h1v1h-1zM5 7h1v1h-1zM13 7h2v1h-2zM1 8h1v1h-1zM6 8h7v1h-7zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM8 10h6v1h-6zM2 11h6v1h-6zM13 11h1v1h-1zM7 12h6v1h-6z"></path><path fill="#ff2bd6" d="M4 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM4 1h8v1h-8zM6 6h4v1h-4zM12 6h1v1h-1zM6 7h7v1h-7z"></path><path fill="#39ff88" d="M4 3h8v1h-8zM2 4h2v1h-2zM6 4h8v1h-8zM2 5h4v1h-4zM13 5h1v1h-1zM2 6h3v1h-3zM2 7h3v1h-3zM2 8h4v1h-4zM13 8h1v1h-1zM6 9h8v1h-8zM14 10h1v1h-1zM14 11h1v1h-1zM13 12h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM8 14h1v1h-1zM12 14h1v1h-1z"></path><path fill="#f4f0ff" d="M4 4h2v1h-2zM10 6h2v1h-2zM2 9h4v1h-4zM2 10h6v1h-6zM8 11h5v1h-5z"></path></symbol>
+</svg>
+
+
+
+<div id="room" class="room" data-view="voice">
+  <div id="panelScrim" class="side-scrim" hidden=""></div>
+  <aside id="panel" class="side" aria-label="Canais e pessoas" data-lado="esq">
+    <div class="side-head">
+      <span class="brand brand-sm">
+        <svg class="brand-mark" viewBox="0 0 16 16" aria-hidden="true"><use href="#mark"></use></svg>
+        <span>BAGRENATION</span>
+      </span>
+      <button class="icon-btn js-sfx" type="button" aria-pressed="false" title="Sons 8-bit">
+        <svg class="ic" aria-hidden="true"><use href="#i-mute"></use></svg>
+        <span class="lbl sr-only">Som 8-bit: off</span>
+      </button>
+      <button id="panelClose" class="icon-btn side-close" type="button" aria-label="Fechar painel"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+
+    <nav id="channels" class="channels" aria-label="Canais">
+      <div class="chan-head">
+        <h2 class="label">Canais de texto</h2>
+        <button class="icon-btn chan-add" type="button" data-kind="text" aria-label="Criar canal de texto" title="Criar canal de texto"><svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+      </div>
+      <div class="chan-row" data-ch="chat">
+        <button id="chanChat" class="chan" type="button" data-ch="chat" aria-current="false">
+          <svg class="ic" aria-hidden="true"><use href="#i-hash"></use></svg>
+          <span class="chan-name">chat</span>
+          <span id="unread" class="badge chan-badge" hidden=""></span>
+        </button>
+        <button class="icon-btn chan-gear" type="button" data-ch="chat" aria-label="Editar canal chat" title="Editar canal"><svg class="ic" aria-hidden="true"><use href="#i-gear"></use></svg></button>
+      </div>
+      <div id="textChans" class="chan-list" data-ids=""></div>
+      <div class="chan-head">
+        <h2 class="label">Canais de voz</h2>
+        <button class="icon-btn chan-add" type="button" data-kind="voice" aria-label="Criar canal de voz" title="Criar canal de voz"><svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+      </div>
+      <div class="chan-row" data-ch="voz">
+        <button id="chanVoice" class="chan is-in" type="button" data-ch="voz" aria-current="page">
+          <svg class="ic" aria-hidden="true"><use href="#i-vol"></use></svg>
+          <span class="chan-name">Canal de voz</span>
+          <span class="chan-time" title="Tempo de chamada">00:10</span>
+          <span id="voiceCount" class="chan-count">3</span>
+        </button>
+        <button class="icon-btn chan-gear" type="button" data-ch="voz" aria-label="Editar canal Canal de voz" title="Editar canal"><svg class="ic" aria-hidden="true"><use href="#i-gear"></use></svg></button>
+      </div>
+      <ul id="people" class="people people-voice" data-ch="voz" aria-label="No canal de voz"><li data-id="demo-p2" tabindex="0" title="Atraso estimado de boca a ouvido: 70 ms = metade do ping (1 ms) + buffer 20 ms + saída de som 39 ms + 10 ms de quadro · jitter 1,0 ms · perda 0,0%
+Botão direito: volume de Player2" class="is-live">
+    <span class="avatar speaking" aria-hidden="true" data-st="on" style="--h: 281;" data-av="bagre"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#av-bagre"></use></svg></span>
+    <span class="who"><span class="nm">Player2</span><span class="sub">ping 1 ms · atraso 70 ms</span></span>
+    <span class="st">
+      <svg class="ic st-mic" role="img" aria-label="microfone mudo"><use href="#i-mic-off"></use></svg>
+      <svg class="ic st-deaf" role="img" aria-label="som desligado"><use href="#i-headset-off"></use></svg>
+      <svg class="ic st-cam" role="img" aria-label="câmera ligada"><use href="#i-cam"></use></svg>
+      <span class="pill-live">ao vivo</span>
+    </span>
+    <button class="wbtn btn" type="button" aria-label="Parar de assistir a tela de Player2">Parar de assistir</button>
+    <input class="pvol" type="range" min="0" max="2" step="0.01" value="1" aria-label="Volume da voz de Player2" style="--fill: 50%;">
+  </li><li data-id="demo-p4" tabindex="0" title="Atraso estimado de boca a ouvido: 80 ms = metade do ping (2 ms) + buffer 30 ms + saída de som 39 ms + 10 ms de quadro · jitter 1,0 ms · perda 0,0%
+Botão direito: volume de Player3" class="is-cam">
+    <span class="avatar speaking" aria-hidden="true" data-st="on" style="--h: 282;" data-av="bagre-dj"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#av-bagre-dj"></use></svg></span>
+    <span class="who"><span class="nm">Player3</span><span class="sub">ping 2 ms · atraso 80 ms</span></span>
+    <span class="st">
+      <svg class="ic st-mic" role="img" aria-label="microfone mudo"><use href="#i-mic-off"></use></svg>
+      <svg class="ic st-deaf" role="img" aria-label="som desligado"><use href="#i-headset-off"></use></svg>
+      <svg class="ic st-cam" role="img" aria-label="câmera ligada"><use href="#i-cam"></use></svg>
+      <span class="pill-live">ao vivo</span>
+    </span>
+    <button class="wbtn btn" type="button" hidden="" aria-label="Parar de assistir a tela de Player3">Parar de assistir</button>
+    <input class="pvol" type="range" min="0" max="2" step="0.01" value="1" aria-label="Volume da voz de Player3" style="--fill: 50%;">
+  </li><li data-id="me" title="" class="">
+    <span class="avatar speaking" aria-hidden="true" data-st="on" style="--h: 280;">P</span>
+    <span class="who"><span class="nm">Player1 (você)</span><span class="sub">na voz</span></span>
+    <span class="st">
+      <svg class="ic st-mic" role="img" aria-label="microfone mudo"><use href="#i-mic-off"></use></svg>
+      <svg class="ic st-deaf" role="img" aria-label="som desligado"><use href="#i-headset-off"></use></svg>
+      <svg class="ic st-cam" role="img" aria-label="câmera ligada"><use href="#i-cam"></use></svg>
+      <span class="pill-live">ao vivo</span>
+    </span>
+    
+    
+  </li></ul>
+      <div id="voiceChans" class="chan-list" data-ids=""></div>
+    </nav>
+
+    <div class="side-section side-online" aria-label="Membros">
+      
+      <h2 class="label">Online <span id="peopleCountSide">4</span></h2>
+      <ul id="online" class="people people-online" aria-label="Online"><li data-id="me" tabindex="0" class="is-voice" title="Player1 · Online · no canal de voz"><span class="avatar speaking" aria-hidden="true" data-uid="u3" data-st="on" style="--h: 280;">P</span><span class="who"><span class="nm">Player1 (você)</span></span><svg class="ic on-voice" role="img" aria-label="no canal de voz"><use href="#i-vol"></use></svg></li><li data-id="demo-p2" tabindex="0" class="is-voice" title="Player2 · Online · no canal de voz"><span class="avatar speaking" aria-hidden="true" data-uid="u2" data-st="on" style="--h: 281;" data-av="bagre"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#av-bagre"></use></svg></span><span class="who"><span class="nm">Player2</span></span><svg class="ic on-voice" role="img" aria-label="no canal de voz"><use href="#i-vol"></use></svg></li><li data-id="demo-p4" tabindex="0" class="is-voice" title="Player3 · Online · no canal de voz"><span class="avatar speaking" aria-hidden="true" data-uid="u4" data-st="on" style="--h: 282;" data-av="bagre-dj"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#av-bagre-dj"></use></svg></span><span class="who"><span class="nm">Player3</span></span><svg class="ic on-voice" role="img" aria-label="no canal de voz"><use href="#i-vol"></use></svg></li><li data-id="demo-p3" tabindex="0" title="Player4 · Online"><span class="avatar" aria-hidden="true" data-uid="u1" data-st="on" style="--h: 283;" data-av="bagre-rei"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#av-bagre-rei"></use></svg></span><span class="who"><span class="nm">Player4</span></span></li></ul>
+      <h2 class="label" id="idleHead" hidden="">Ausente <span id="idleCount">0</span></h2>
+      <ul id="idle" class="people people-online people-idle" aria-labelledby="idleHead"></ul>
+      <h2 class="label" id="offHead" hidden="">Offline <span id="offCount">0</span></h2>
+      <ul id="offline" class="people people-online people-off" aria-labelledby="offHead"></ul>
+    </div>
+
+    <div id="vconn" class="vconn">
+      <div class="vconn-text">
+        <b>Voz conectada</b>
+        <button id="vconnGo" class="linkish" type="button">Canal de voz</button>
+      </div>
+      <button id="vconnLeave" class="icon-btn vconn-leave" type="button" aria-label="Sair do canal de voz" title="Sair do canal de voz"><svg class="ic" aria-hidden="true"><use href="#i-leave"></use></svg></button>
+    </div>
+    <div class="me">
+      <button id="meAvatar" class="avatar avatar-btn js-avatar speaking" type="button" aria-label="Trocar avatar" data-st="on" style="--h: 280;">P</button>
+      <div class="me-name">
+        <label><span class="sr-only">Seu nome</span>
+          <input id="nameInput" type="text" maxlength="24" autocomplete="nickname" spellcheck="false" style="">
+        </label>
+        <button id="statusBtn" class="me-sub status-btn" type="button" aria-expanded="false" aria-controls="statusPop" aria-label="Status: Online. Trocar status"><i class="st-dot" data-st="on" aria-hidden="true"></i><span id="statusLabel">Online</span></button>
+        <div id="statusPop" class="pop pop-status" role="menu" aria-label="Status" hidden="">
+          <button class="st-opt" type="button" role="menuitemradio" aria-checked="true" data-st="auto"><i class="st-dot" data-st="on" aria-hidden="true"></i><span><b>Online</b><small>Fica ausente sozinho após 10 min parado</small></span></button>
+          <button class="st-opt" type="button" role="menuitemradio" aria-checked="false" data-st="idle"><i class="st-dot" data-st="idle" aria-hidden="true"></i><span><b>Ausente</b><small>Os outros veem você como ausente</small></span></button>
+          <button class="st-opt" type="button" role="menuitemradio" aria-checked="false" data-st="off"><i class="st-dot" data-st="off" aria-hidden="true"></i><span><b>Invisível</b><small>Aparece offline, mas usa tudo normal</small></span></button>
+        </div>
+      </div>
+      <button id="sideMic" class="icon-btn me-btn" type="button" aria-pressed="false" aria-label="Silenciar microfone" data-state="on" title="Silenciar microfone"><svg class="ic" aria-hidden="true"><use href="#i-mic"></use></svg></button>
+      <button id="sideDeaf" class="icon-btn me-btn" type="button" aria-pressed="false" aria-label="Desligar o som da sala" title="Desligar o som da sala"><svg class="ic" aria-hidden="true"><use href="#i-headset"></use></svg></button>
+    </div>
+  </aside>
+
+  <section class="main">
+    <header class="topbar">
+      <button id="chanBtn" class="btn btn-quiet" type="button" aria-expanded="true" aria-controls="panel" aria-label="Canais">
+        <svg class="ic" aria-hidden="true"><use href="#i-menu"></use></svg>
+        <span id="unreadTop" class="badge" hidden=""></span>
+      </button>
+      <div class="top-title">
+        <svg class="ic top-ic" aria-hidden="true"><use id="topIcon" href="#i-vol"></use></svg>
+        <h1 id="roomTitle" class="top-name">Canal de voz</h1>
+        <span id="callTime" class="call-time" role="timer" aria-label="Tempo de chamada" title="Chamada desde 01:04">00:10</span>
+        <span id="status" class="status" data-state="ok" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span><span id="statusText">Conectado</span>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="focusTop" class="btn btn-quiet" type="button" aria-label="Retrair laterais" title="Esconde as laterais e o chat; fica só o canal de voz (tecla F)">
+          <svg class="ic" aria-hidden="true"><use href="#i-full"></use></svg>
+          <span>Retrair laterais</span>
+        </button>
+        <button id="chatTop" class="btn btn-quiet" type="button" aria-pressed="false" title="Esconde só o chat da direita (tecla C)">
+          <svg class="ic" aria-hidden="true"><use href="#i-chat"></use></svg>
+          <span id="chatTopLabel">Retrair chat</span>
+        </button>
+        <button id="panelBtn" class="btn btn-quiet" type="button" aria-expanded="false" aria-controls="panel">
+          <svg class="ic" aria-hidden="true"><use href="#i-people"></use></svg>
+          <span id="peopleCount">4</span>
+          <span class="sr-only">online. Mostrar ou ocultar quem está online</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="views">
+      <section class="voice-col" aria-label="Canal de voz" data-cams="strip">
+        <div id="voiceBar" class="voicebar" data-state="on">
+          <span class="vb-dot" aria-hidden="true"></span>
+          <span id="vbText" class="vb-text" role="status" aria-live="polite">Na voz com 2 pessoas · microfone ligado</span>
+          <span id="vbTalk" class="vb-talk" aria-live="off">falando: você, Player2, Player3</span>
+          <button id="micFixBtn" class="btn btn-primary vb-btn" type="button" hidden="">
+            <svg class="ic" aria-hidden="true"><use href="#i-mic"></use></svg>
+            Ativar microfone
+          </button>
+        </div>
+        <button id="hearBtn" class="btn btn-primary btn-xl hear" type="button" hidden="">
+          <svg class="ic" aria-hidden="true"><use href="#i-vol"></use></svg>
+          Clique para ouvir
+        </button>
+
+        
+        <div id="focusBar" class="focusbar" role="toolbar" aria-label="Modo foco" hidden="">
+          <div class="seg" role="group" aria-label="Focar em">
+            <button id="focusScreen" class="seg-btn" type="button" aria-pressed="false" title="Focar na tela compartilhada"><svg class="ic" aria-hidden="true"><use href="#i-cast"></use></svg><span class="lbl">Tela</span></button>
+            <button id="focusPeople" class="seg-btn" type="button" aria-pressed="false" title="Focar nas pessoas do canal"><svg class="ic" aria-hidden="true"><use href="#i-people"></use></svg><span class="lbl">Pessoas</span></button>
+          </div>
+          <div id="focusScreens" class="seg focus-screens" role="group" aria-label="Qual tela" hidden=""></div>
+          <ul id="focusFaces" class="focus-faces" aria-label="Quem está no canal"><li title="Player1 (você)" data-id="me"><span class="avatar speaking" aria-hidden="true" data-st="on" style="--h: 280;">P</span><span class="sr-only">Player1 (você)</span></li><li title="Player2" data-id="demo-p2"><span class="avatar speaking" aria-hidden="true" data-st="on" style="--h: 281;" data-av="bagre"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#av-bagre"></use></svg></span><span class="sr-only">Player2</span></li><li title="Player3" data-id="demo-p4"><span class="avatar speaking" aria-hidden="true" data-st="on" style="--h: 282;" data-av="bagre-dj"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#av-bagre-dj"></use></svg></span><span class="sr-only">Player3</span></li></ul>
+          <button id="focusExit" class="seg-btn focus-exit" type="button" title="Sair do modo foco (Esc)"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg><span class="lbl">Sair</span><span class="sr-only"> do modo foco</span><span id="focusUnread" class="badge" hidden=""></span></button>
+        </div>
+
+        <main id="stage" class="stage only-one" aria-label="Canal de voz e telas compartilhadas" data-count="1">
+          <div id="empty" class="empty" hidden="">
+            <div class="empty-mascot">
+
+<svg class="bagre" viewBox="0 0 40 19" width="240" height="114" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g class="f1"><path fill="#07040f" d="M17 1h2v1h-2zM16 2h1v1h-1zM19 2h1v1h-1zM32 2h1v1h-1zM15 3h1v1h-1zM20 3h1v1h-1zM32 3h1v1h-1zM14 4h1v1h-1zM21 4h1v1h-1zM27 4h8v1h-8zM3 5h2v1h-2zM13 5h14v1h-14zM35 5h2v1h-2zM2 6h1v1h-1zM5 6h1v1h-1zM11 6h2v1h-2zM37 6h1v1h-1zM2 7h1v1h-1zM6 7h1v1h-1zM9 7h2v1h-2zM27 7h9v1h-9zM38 7h1v1h-1zM2 8h1v1h-1zM7 8h2v1h-2zM26 8h1v1h-1zM36 8h1v1h-1zM38 8h1v1h-1zM3 9h1v1h-1zM26 9h1v1h-1zM36 9h1v1h-1zM38 9h1v1h-1zM3 10h1v1h-1zM27 10h9v1h-9zM38 10h1v1h-1zM2 11h1v1h-1zM7 11h2v1h-2zM37 11h1v1h-1zM2 12h1v1h-1zM6 12h1v1h-1zM9 12h2v1h-2zM32 12h6v1h-6zM2 13h1v1h-1zM5 13h1v1h-1zM11 13h2v1h-2zM36 13h1v1h-1zM3 14h2v1h-2zM13 14h4v1h-4zM19 14h3v1h-3zM34 14h2v1h-2zM16 15h1v1h-1zM20 15h1v1h-1zM22 15h12v1h-12zM17 16h1v1h-1zM20 16h1v1h-1zM18 17h2v1h-2z"></path><path fill="#13b5c9" d="M27 5h8v1h-8zM13 6h16v1h-16zM32 6h5v1h-5zM11 7h10v1h-10zM22 7h5v1h-5zM36 7h2v1h-2zM9 8h12v1h-12zM24 8h2v1h-2zM37 8h1v1h-1zM8 9h4v1h-4zM13 9h10v1h-10zM24 9h2v1h-2zM37 9h1v1h-1zM8 10h4v1h-4zM14 10h13v1h-13zM36 10h2v1h-2zM9 11h4v1h-4zM14 11h23v1h-23zM23 12h9v1h-9z"></path><path fill="#0b6c80" d="M12 9h1v1h-1zM12 10h2v1h-2zM13 11h1v1h-1z"></path><path fill="#7ef4ff" d="M29 6h3v1h-3z"></path><path fill="#d8fbff" d="M11 12h12v1h-12zM13 13h23v1h-23zM22 14h12v1h-12z"></path><path fill="#ff2bd6" d="M17 2h2v1h-2zM16 3h4v1h-4zM15 4h1v1h-1zM17 4h4v1h-4zM3 6h2v1h-2zM3 7h3v1h-3zM3 8h1v1h-1zM5 8h2v1h-2zM4 9h1v1h-1zM6 9h2v1h-2zM4 10h1v1h-1zM6 10h2v1h-2zM3 11h1v1h-1zM5 11h2v1h-2zM3 12h3v1h-3zM3 13h2v1h-2zM17 14h2v1h-2zM17 15h1v1h-1zM19 15h1v1h-1zM18 16h2v1h-2z"></path><path fill="#8c1478" d="M16 4h1v1h-1zM4 8h1v1h-1zM5 9h1v1h-1zM5 10h1v1h-1zM4 11h1v1h-1zM18 15h1v1h-1z"></path><path fill="#ffe600" d="M27 8h5v1h-5zM34 8h2v1h-2zM27 9h9v1h-9z"></path><path fill="#fffbd0" d="M32 8h2v1h-2z"></path><path fill="#ffe600" d="M39 10h1v1h-1zM38 11h1v1h-1zM38 12h2v1h-2zM39 13h1v1h-1zM36 14h1v1h-1zM34 15h1v1h-1zM36 15h1v1h-1zM30 16h1v1h-1zM33 16h1v1h-1zM36 16h1v1h-1zM29 17h1v1h-1zM33 17h1v1h-1zM28 18h1v1h-1zM33 18h1v1h-1z"></path><path fill="#00f0ff" d="M21 7h1v1h-1zM21 8h3v1h-3zM23 9h1v1h-1z"></path><path fill="#ff3355" d="M32 1h1v1h-1z"></path></g><g class="f2"><path fill="#07040f" d="M17 1h2v1h-2zM16 2h1v1h-1zM19 2h1v1h-1zM15 3h1v1h-1zM20 3h1v1h-1zM32 3h1v1h-1zM14 4h1v1h-1zM21 4h1v1h-1zM27 4h8v1h-8zM13 5h14v1h-14zM35 5h2v1h-2zM3 6h2v1h-2zM11 6h2v1h-2zM37 6h1v1h-1zM2 7h1v1h-1zM5 7h1v1h-1zM9 7h2v1h-2zM27 7h9v1h-9zM38 7h1v1h-1zM2 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM26 8h1v1h-1zM36 8h1v1h-1zM38 8h1v1h-1zM2 9h1v1h-1zM7 9h1v1h-1zM26 9h1v1h-1zM36 9h1v1h-1zM38 9h1v1h-1zM3 10h1v1h-1zM27 10h9v1h-9zM38 10h1v1h-1zM3 11h1v1h-1zM8 11h1v1h-1zM37 11h1v1h-1zM2 12h1v1h-1zM7 12h1v1h-1zM9 12h2v1h-2zM32 12h6v1h-6zM2 13h1v1h-1zM6 13h1v1h-1zM11 13h2v1h-2zM36 13h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM13 14h4v1h-4zM19 14h3v1h-3zM34 14h2v1h-2zM3 15h2v1h-2zM17 15h1v1h-1zM20 15h1v1h-1zM22 15h12v1h-12zM17 16h1v1h-1zM20 16h1v1h-1zM18 17h2v1h-2z"></path><path fill="#13b5c9" d="M27 5h8v1h-8zM13 6h16v1h-16zM32 6h5v1h-5zM11 7h10v1h-10zM22 7h5v1h-5zM36 7h2v1h-2zM9 8h12v1h-12zM24 8h2v1h-2zM37 8h1v1h-1zM8 9h4v1h-4zM13 9h10v1h-10zM24 9h2v1h-2zM37 9h1v1h-1zM8 10h4v1h-4zM14 10h13v1h-13zM36 10h2v1h-2zM9 11h4v1h-4zM14 11h23v1h-23zM23 12h9v1h-9z"></path><path fill="#0b6c80" d="M12 9h1v1h-1zM12 10h2v1h-2zM13 11h1v1h-1z"></path><path fill="#7ef4ff" d="M29 6h3v1h-3z"></path><path fill="#d8fbff" d="M11 12h12v1h-12zM13 13h23v1h-23zM22 14h12v1h-12z"></path><path fill="#ff2bd6" d="M17 2h2v1h-2zM16 3h4v1h-4zM15 4h1v1h-1zM17 4h4v1h-4zM3 7h2v1h-2zM3 8h3v1h-3zM3 9h1v1h-1zM5 9h2v1h-2zM4 10h1v1h-1zM6 10h2v1h-2zM4 11h1v1h-1zM6 11h2v1h-2zM3 12h1v1h-1zM5 12h2v1h-2zM3 13h3v1h-3zM3 14h2v1h-2zM17 14h2v1h-2zM18 15h1v1h-1zM18 16h2v1h-2z"></path><path fill="#8c1478" d="M16 4h1v1h-1zM4 9h1v1h-1zM5 10h1v1h-1zM5 11h1v1h-1zM4 12h1v1h-1zM19 15h1v1h-1z"></path><path fill="#ffe600" d="M27 8h2v1h-2zM31 8h5v1h-5zM27 9h9v1h-9z"></path><path fill="#fffbd0" d="M29 8h2v1h-2z"></path><path fill="#ffe600" d="M38 11h2v1h-2zM39 12h1v1h-1zM37 13h1v1h-1zM37 14h1v1h-1zM34 15h1v1h-1zM37 15h1v1h-1zM31 16h1v1h-1zM34 16h1v1h-1zM31 17h1v1h-1zM34 17h1v1h-1zM31 18h1v1h-1zM35 18h1v1h-1z"></path><path fill="#00f0ff" d="M21 7h1v1h-1zM21 8h3v1h-3zM23 9h1v1h-1z"></path><path fill="#ff3355" d="M32 2h1v1h-1z"></path></g></svg>
+
+            </div>
+            <h2 id="emptyTitle">Canal de voz</h2>
+            <ul id="voiceGrid" class="voice-grid" aria-label="Quem está no canal de voz"><li class="vcard is-live" data-id="demo-p2">
+    <span class="avatar avatar-xl speaking" aria-hidden="true" data-st="on" style="--h: 281;" data-av="bagre"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#av-bagre"></use></svg></span>
+    <span class="vname">Player2</span>
+    <svg class="ic st-mic" role="img" aria-label="microfone mudo"><use href="#i-mic-off"></use></svg>
+    <button class="btn vwatch" type="button" hidden="" aria-label="Assistir a tela de Player2">Ao vivo · Assistir</button>
+  </li><li class="vcard is-cam" data-id="demo-p4">
+    <span class="avatar avatar-xl speaking" aria-hidden="true" data-st="on" style="--h: 282;" data-av="bagre-dj"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#av-bagre-dj"></use></svg></span>
+    <span class="vname">Player3</span>
+    <svg class="ic st-mic" role="img" aria-label="microfone mudo"><use href="#i-mic-off"></use></svg>
+    <button class="btn vwatch" type="button" hidden="" aria-label="Assistir a tela de Player3">Ao vivo · Assistir</button>
+  </li><li class="vcard" data-id="me">
+    <span class="avatar avatar-xl speaking" aria-hidden="true" data-st="on" style="--h: 280;">P</span>
+    <span class="vname">Player1 (você)</span>
+    <svg class="ic st-mic" role="img" aria-label="microfone mudo"><use href="#i-mic-off"></use></svg>
+    
+  </li></ul>
+            <p id="emptySay" class="say">Você e mais 2 no canal</p>
+            <div class="empty-actions">
+              <button id="joinVoiceBtn" class="btn btn-primary btn-lg" type="button" hidden="">
+                <svg class="ic" aria-hidden="true"><use href="#i-headset"></use></svg>
+                Entrar no canal de voz
+              </button>
+              <button class="btn btn-primary btn-lg js-share" type="button">
+                <svg class="ic" aria-hidden="true"><use href="#i-cast"></use></svg>
+                Compartilhar minha tela
+              </button>
+            </div>
+            <p id="noShare" class="hint" hidden="">Este navegador só assiste, não transmite tela.</p>
+          </div>
+        <article class="tile speaking" aria-label="Transmissão de Player2">
+    <div class="tile-video">
+      <video playsinline="" autoplay=""></video>
+      <div class="tile-top">
+        <div class="tile-tag"><span class="avatar avatar-xs" aria-hidden="true" style="--h: 281;" data-av="bagre"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#av-bagre"></use></svg></span><span class="tile-name">Player2</span><span class="pill-live">ao vivo</span></div>
+      </div>
+      <button class="unblock btn btn-primary" type="button" hidden="">
+        <svg class="ic" aria-hidden="true"><use href="#i-vol"></use></svg>
+        Ativar o som
+      </button>
+      <p class="tile-wait" hidden=""><span class="spinner" aria-hidden="true"></span>Reconectando a transmissão…</p>
+      <div class="tile-bar">
+        <div class="vol">
+          <button class="icon-btn js-mute" type="button" aria-pressed="false" aria-label="Silenciar som da tela de Player2" title="Silenciar som da tela de Player2"><svg class="ic" aria-hidden="true"><use href="#i-vol"></use></svg></button>
+          <input class="js-vol" type="range" min="0" max="2" step="0.01" value="1" aria-label="Volume da tela de Player2" style="--fill: 50%;">
+        </div>
+        <button class="icon-btn js-preview" type="button" aria-pressed="true" hidden=""><svg class="ic" aria-hidden="true"><use href="#i-eye"></use></svg></button>
+        <span class="tile-stats" aria-live="off" title="">1280×720 · 27 fps · 1,1 Mb/s · 1 ms</span>
+        <div class="tile-actions">
+          <button class="btn js-unwatch" type="button" aria-label="Parar de assistir" title="Parar de assistir"><svg class="ic" aria-hidden="true"><use href="#i-eye"></use><path d="M4 20 20 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"></path></svg><span class="lbl">Parar de assistir</span></button>
+          <button class="icon-btn js-focus" type="button" aria-pressed="false" aria-label="Destacar tela de Player2" title="Destacar tela de Player2"><svg class="ic" aria-hidden="true"><use href="#i-focus"></use></svg></button>
+          <button class="icon-btn js-pip" type="button" aria-label="Janela flutuante: tela de Player2" title="Janela flutuante: tela de Player2"><svg class="ic" aria-hidden="true"><use href="#i-pip"></use></svg></button>
+          <button class="icon-btn js-full" type="button" aria-label="Tela cheia: tela de Player2" title="Tela cheia: tela de Player2"><svg class="ic" aria-hidden="true"><use href="#i-full"></use></svg></button>
+        </div>
+      </div>
+    </div>
+  </article></main>
+
+        
+        <section id="cams" class="cams" aria-label="Câmeras">
+          <button id="camFold" class="cam-fold" type="button" aria-expanded="true" aria-controls="camList"><svg class="ic" aria-hidden="true"><use href="#i-caret"></use></svg><span id="camFoldText">Ocultar câmera</span></button>
+          <ul id="camList" class="cam-list"><li class="cam has-pic" data-id="demo-p4" aria-label="Câmera de Player3">
+    <video playsinline="" autoplay="" muted=""></video>
+    <span class="avatar speaking" aria-hidden="true" style="--h: 282;" data-av="bagre-dj"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#av-bagre-dj"></use></svg></span>
+    <span class="cam-say"></span>
+    <span class="cam-tag"><svg class="ic st-mic" role="img" aria-label="microfone mudo"><use href="#i-mic-off"></use></svg><span class="cam-name">Player3</span></span>
+    <button class="icon-btn js-full" type="button" title="Tela cheia: câmera de Player3" aria-label="Tela cheia: câmera de Player3"><svg class="ic" aria-hidden="true"><use href="#i-full"></use></svg></button>
+  </li></ul>
+        </section>
+
+        
+        <section id="dj" class="dj is-here" aria-labelledby="djName" hidden="">
+          <div class="dj-player">
+            <div id="djFrame" class="dj-frame"></div>
+            <img id="djCover" class="dj-cover" alt="" hidden="">
+            <p id="djIdle" class="dj-idle"><svg class="ic" aria-hidden="true"><use href="#i-note"></use></svg><span id="djIdleText">Nada tocando</span></p>
+            <button id="djTap" class="btn btn-primary dj-tap" type="button" hidden=""><svg class="ic" aria-hidden="true"><use href="#i-play"></use></svg>Tocar a música aqui</button>
+          </div>
+          <div class="dj-now">
+            <div class="dj-head">
+              <span class="avatar dj-av" aria-hidden="true" style="--h: 355;" data-av="bagre-dj"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#av-bagre-dj"></use></svg></span>
+              <h2 id="djName" class="dj-name">Bagre DJ <span class="bot-tag">BOT</span></h2>
+              <button id="djClose" class="icon-btn dj-close" type="button" aria-label="Fechar o Bagre DJ (a música continua)" title="Fechar (a música continua)"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
+            </div>
+            <p class="dj-np-label" id="djState">Tocando agora</p>
+            <p id="djTitle" class="dj-np-title">Peça uma música</p>
+            <p id="djBy" class="dj-np-by"></p>
+            <div class="dj-prog">
+              <span id="djCurT" class="dj-time">0:00</span>
+              <input id="djSeek" type="range" min="0" max="1" step="1" value="0" aria-label="Posição da música" style="">
+              <span id="djDurT" class="dj-time">0:00</span>
+            </div>
+            <div class="dj-bar">
+            <div class="dj-ctl" role="toolbar" aria-label="Controles da música">
+              <button id="djShuffle" class="icon-btn" type="button" aria-label="Embaralhar a fila" title="Embaralhar a fila"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"></use></svg></button>
+              <button id="djPrev" class="icon-btn" type="button" aria-label="Voltar" title="Voltar"><svg class="ic" aria-hidden="true"><use href="#i-prev"></use></svg></button>
+              <button id="djPlay" class="icon-btn dj-play" type="button" aria-label="Pausar" title="Pausar"><svg class="ic" aria-hidden="true"><use id="djPlayIcon" href="#i-pause"></use></svg></button>
+              <button id="djNext" class="icon-btn" type="button" aria-label="Pular" title="Pular"><svg class="ic" aria-hidden="true"><use href="#i-next"></use></svg></button>
+              <button id="djLoop" class="icon-btn dj-loop" type="button" aria-pressed="false" aria-label="Repetir: desligado" title="Repetir: desligado"><svg class="ic" aria-hidden="true"><use href="#i-loop"></use></svg><span id="djLoopOne" class="dj-one" hidden="">1</span></button>
+              <button id="djStop" class="icon-btn" type="button" aria-label="Parar e limpar a fila" title="Parar e limpar a fila"><svg class="ic" aria-hidden="true"><use href="#i-djstop"></use></svg></button>
+            </div>
+            <div class="dj-vol">
+              <button id="djMute" class="icon-btn" type="button" aria-pressed="false" aria-label="Mutar só a música" title="Mutar só a música (só para você)"><svg class="ic" aria-hidden="true"><use id="djMuteIcon" href="#i-vol"></use></svg></button>
+              <input id="djVol" type="range" min="0" max="100" step="1" value="70" aria-label="Volume da música (só para você)" style="">
+              <span id="djVolOut" class="dj-time">70%</span>
+              <span class="dj-only">só para você</span>
+            </div>
+            </div>
+            <p id="djNote" class="dj-note" hidden=""></p>
+          </div>
+          <div class="dj-side">
+            <form id="djForm" class="dj-search" role="search">
+              <input id="djQ" class="field field-sm" type="search" maxlength="300" autocomplete="off" spellcheck="false" placeholder="Nome da música ou link (YouTube, Spotify)" aria-label="Nome da música ou link do YouTube ou Spotify. Enter toca" style="">
+              <button id="djGo" class="btn btn-cyan" type="submit">Tocar</button>
+              <button id="djList" class="btn" type="submit" title="Ver os resultados e escolher">Lista</button>
+            </form>
+            <div id="djResWrap" class="dj-res-wrap" hidden="">
+              <p class="dj-sec"><span id="djResHead">Resultados</span><button id="djResX" class="linkish" type="button">fechar</button></p>
+              <ul id="djResults" class="dj-list" aria-label="Resultados da busca"></ul>
+            </div>
+            <ul id="djFeed" class="dj-feed" aria-live="polite" aria-label="Avisos do Bagre DJ"></ul>
+            <p class="dj-sec"><span>Fila <b id="djCount"></b></span><span class="dj-hint">!p ou /play no chat · !help</span></p>
+            <ol id="djQueue" class="dj-list dj-queue" aria-label="Fila de músicas"></ol>
+          </div>
+        </section>
+
+        <footer class="dock-wrap" id="dockWrap">
+          <div class="dock" role="toolbar" aria-label="Controles de voz e da transmissão">
+            <button id="micBtn" class="dock-icon dock-voice" type="button" aria-pressed="false" aria-label="Silenciar microfone" data-state="on" title="Silenciar microfone"><svg class="ic" aria-hidden="true"><use id="micIcon" href="#i-mic"></use></svg></button>
+            <button id="deafBtn" class="dock-icon dock-voice" type="button" aria-pressed="false" aria-label="Desligar o som da sala" title="Desligar o som da sala"><svg class="ic" aria-hidden="true"><use id="deafIcon" href="#i-headset"></use></svg></button>
+            <div class="dock-group">
+              <button id="voiceBtn" class="dock-icon" type="button" aria-expanded="false" aria-controls="voicePop" aria-label="Configurações de voz"><svg class="ic" aria-hidden="true"><use href="#i-gear"></use></svg></button>
+              <div id="voicePop" class="pop pop-voice" hidden="">
+                <p class="pop-title">Voz</p>
+                <label class="select">
+                  <span>Microfone</span>
+                  <select id="micSelect"><option value="">Padrão do sistema</option></select>
+                </label>
+                <label class="select" id="outWrap">
+                  <span>Saída</span>
+                  <select id="outSelect"><option value="">Padrão do sistema</option></select>
+                </label>
+                <div class="vu-row">
+                  <div id="vu" class="vu" role="meter" aria-label="Nível do microfone" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="vuFill"></i><b id="vuMark" hidden="" style="left: 0%;"></b></div>
+                  <button id="micTestBtn" class="btn btn-quiet" type="button" aria-pressed="false">Testar</button>
+                </div>
+                <label class="select">
+                  <span>Modo</span>
+                  <select id="voiceMode">
+                    <option value="vad" selected="">Detecção de voz</option>
+                    <option value="ptt">Push-to-talk</option>
+                  </select>
+                </label>
+                <label class="select" id="sensWrap">
+                  <span>Sensibilidade <output id="sensOut" for="sens">sempre aberto</output></span>
+                  <input id="sens" type="range" min="0" max="100" step="1" value="0" style="--fill: 0%;">
+                </label>
+                <div class="select" id="pttWrap" hidden="">
+                  <span id="pttLabel">Tecla (com esta guia em foco)</span>
+                  <button id="pttKeyBtn" class="btn btn-quiet" type="button" aria-labelledby="pttLabel pttKeyBtn" aria-pressed="false">V</button>
+                </div>
+                <div class="select js-app" hidden="">
+                  <span id="muteKeyLabel">Tecla de mutar (qualquer janela)</span>
+                  <button id="muteKeyBtn" class="btn btn-quiet" type="button" aria-labelledby="muteKeyLabel muteKeyBtn">nenhuma</button>
+                </div>
+                <label class="check"><input id="ecToggle" type="checkbox" checked="" style=""><span class="switch" aria-hidden="true"></span>Cancelamento de eco</label>
+                <label class="check"><input id="nsToggle" type="checkbox" checked="" style=""><span class="switch" aria-hidden="true"></span>Supressão de ruído</label>
+                <label class="check js-app" hidden=""><input id="autoStart" type="checkbox" style=""><span class="switch" aria-hidden="true"></span>Abrir com o Windows</label>
+                <p class="pop-note">De fone, desligue os dois: menos atraso e som estéreo sem filtro.</p>
+              </div>
+            </div>
+            <div class="dock-group">
+              <button id="camBtn" class="dock-icon dock-cam" type="button" aria-pressed="false" aria-label="Ligar a câmera" title="Ligar a câmera"><svg class="ic" aria-hidden="true"><use id="camIcon" href="#i-cam-off"></use></svg></button>
+              <button id="camPickBtn" class="dock-caret" type="button" aria-expanded="false" aria-controls="camPop" aria-label="Escolher a câmera" title="Escolher a câmera" hidden=""><svg class="ic" aria-hidden="true"><use href="#i-caret"></use></svg></button>
+              <div id="camPop" class="pop pop-cam" hidden="">
+                <label class="select">
+                  <span>Câmera</span>
+                  <select id="camSelect" data-k="[]"></select>
+                </label>
+              </div>
+            </div>
+            <span class="dock-sep" aria-hidden="true"></span>
+            <button id="shareBtn" class="dock-btn dock-primary js-share" type="button" aria-label="Compartilhar tela">
+              <svg class="ic" aria-hidden="true"><use id="shareIcon" href="#i-cast"></use></svg>
+              <span id="shareLabel" class="lbl">Compartilhar tela</span>
+            </button>
+            <button id="swapBtn" class="dock-btn" type="button" hidden="">
+              <svg class="ic" aria-hidden="true"><use href="#i-swap"></use></svg>
+              <span class="lbl">Trocar tela</span>
+            </button>
+            <button id="audioBtn" class="dock-btn" type="button" hidden="" aria-pressed="false" disabled="" aria-label="Transmissão sem áudio">
+              <svg class="ic" aria-hidden="true"><use id="audioIcon" href="#i-mute"></use></svg>
+              <span id="audioLabel" class="lbl">Sem som</span>
+              <span id="meter" class="meter" aria-hidden="true" hidden=""><i></i><i></i><i></i><i></i><i></i></span>
+            </button>
+            <span class="dock-sep js-sender" aria-hidden="true"></span>
+            <div class="dock-group js-sender">
+              <button id="settingsBtn" class="dock-icon" type="button" aria-expanded="false" aria-controls="settings" aria-label="Qualidade da transmissão" title="Qualidade da transmissão: 720p · 30 fps"><svg class="ic" aria-hidden="true"><use href="#i-sliders"></use></svg></button>
+              <div id="settings" class="pop" hidden="">
+                <p class="pop-title">Qualidade da transmissão</p>
+                <div class="select">
+                  <span id="qResLabel">Resolução</span>
+                  <div id="qRes" class="seg q-seg" role="group" aria-labelledby="qResLabel">
+                    <button class="seg-btn" type="button" data-v="720" aria-pressed="true">720p</button>
+                    <button class="seg-btn" type="button" data-v="1080" aria-pressed="false">1080p</button>
+                    <button class="seg-btn" type="button" data-v="src" aria-pressed="false" title="Sem reduzir: a resolução da tela ou janela escolhida">Fonte</button>
+                  </div>
+                </div>
+                <div class="select">
+                  <span id="qFpsLabel">Quadros por segundo</span>
+                  <div id="qFps" class="seg q-seg" role="group" aria-labelledby="qFpsLabel">
+                    <button class="seg-btn" type="button" data-v="30" aria-pressed="true">30 fps</button>
+                    <button class="seg-btn" type="button" data-v="60" aria-pressed="false">60 fps</button>
+                  </div>
+                </div>
+                <p id="qNote" class="pop-note q-note">720p · 30 fps: até 2,5 Mb/s de envio para cada pessoa assistindo.</p>
+                <p id="qWarn" class="q-warn" role="status" hidden=""></p>
+                <label class="select">
+                  <span>Prioridade</span>
+                  <select id="hint">
+                    <option value="motion" selected="">Fluidez · jogos e vídeo</option>
+                    <option value="detail">Nitidez · texto e código</option>
+                  </select>
+                </label>
+                <p class="pop-note">Vale já na transmissão em andamento. Padrão: 720p · 30 fps.</p>
+              </div>
+            </div>
+            <span class="dock-sep" aria-hidden="true"></span>
+            <button id="djBtn" class="dock-icon dock-dj" type="button" aria-expanded="false" aria-controls="dj" aria-label="Bagre DJ: tocar música no canal" title="Bagre DJ: tocar música no canal"><svg class="ic" aria-hidden="true"><use href="#i-note"></use></svg></button>
+            <button id="focusBtn" class="dock-icon" type="button" aria-pressed="false" aria-label="Modo foco: só o canal de voz (F)" title="Retrair laterais e chat (F)"><svg class="ic" aria-hidden="true"><use href="#i-full"></use></svg></button>
+            <button id="leaveBtn" class="dock-icon dock-leave" type="button" aria-label="Sair do canal de voz"><svg class="ic" aria-hidden="true"><use href="#i-leave"></use></svg></button>
+          </div>
+        </footer>
+      </section>
+
+      <section id="chat" class="chat" aria-label="Chat de texto">
+        <header class="chat-head">
+          <svg class="ic" aria-hidden="true"><use href="#i-hash"></use></svg>
+          <h2 id="chatTitle">chat</h2>
+          <span id="chatState" class="chat-state"></span>
+        </header>
+        <div id="chatScroll" class="chat-scroll">
+          <button id="moreBtn" class="linkish chat-more" type="button" hidden="">Carregar mensagens antigas</button>
+          <ol id="chatLog" class="chat-log" aria-live="polite" aria-label="Mensagens"><li class="msg" data-id="1"><span class="avatar" aria-hidden="true" data-uid="u2" data-st="on" style="--h: 281;" data-av="bagre"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#av-bagre"></use></svg></span><div class="msg-body"><p class="msg-head"><b class="msg-name">Player2</b><time datetime="2026-12-04T04:04:06.807Z" title="04/12/2026, 01:04:06">hoje 01:04</time></p><p class="msg-text">boa noite, bagres! alguém pra jogar hoje?</p></div></li><li class="msg" data-id="2"><span class="avatar" aria-hidden="true" data-uid="u4" data-st="on" style="--h: 282;" data-av="bagre-dj"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#av-bagre-dj"></use></svg></span><div class="msg-body"><p class="msg-head"><b class="msg-name">Player3</b><time datetime="2026-12-04T04:04:07.567Z" title="04/12/2026, 01:04:07">hoje 01:04</time></p><p class="msg-text">bora! 21h eu entro na voz</p></div></li><li class="msg" data-id="3"><span class="avatar" aria-hidden="true" data-uid="u1" data-st="on" style="--h: 283;" data-av="bagre-rei"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#av-bagre-rei"></use></svg></span><div class="msg-body"><p class="msg-head"><b class="msg-name">Player4</b><time datetime="2026-12-04T04:04:08.621Z" title="04/12/2026, 01:04:08">hoje 01:04</time></p><p class="msg-text">olha meu recorde na fase 3</p><div class="msg-media" style="aspect-ratio: 640 / 360; --w: 640px;"><button type="button" class="msg-img" aria-label="Ampliar imagem placar.png"><img src="media/placar.png" alt="placar.png" width="640" height="360" loading="lazy" decoding="async"></button></div></div></li><li class="msg" data-id="4"><span class="avatar" aria-hidden="true" data-uid="u2" data-st="on" style="--h: 281;" data-av="bagre"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#av-bagre"></use></svg></span><div class="msg-body"><p class="msg-head"><b class="msg-name">Player2</b><time datetime="2026-12-04T04:04:09.267Z" title="04/12/2026, 01:04:09">hoje 01:04</time></p><p class="msg-text">98 mil?? impossível kkkk</p></div></li><li class="msg mine" data-id="5"><span class="avatar" aria-hidden="true" data-uid="u3" data-st="on" style="--h: 280;">P</span><div class="msg-body"><p class="msg-head"><b class="msg-name">Player1</b><time datetime="2026-12-04T04:04:10.030Z" title="04/12/2026, 01:04:10">hoje 01:04</time></p><p class="msg-text">vou abrir a tela pra vocês verem a fase nova</p></div></li><li class="msg" data-id="6"><span class="avatar" aria-hidden="true" data-uid="u4" data-st="on" style="--h: 282;" data-av="bagre-dj"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#av-bagre-dj"></use></svg></span><div class="msg-body"><p class="msg-head"><b class="msg-name">Player3</b><time datetime="2026-12-04T04:04:11.272Z" title="04/12/2026, 01:04:11">hoje 01:04</time></p><div class="msg-media" style="aspect-ratio: 240 / 160; --w: 240px;"><button type="button" class="msg-img" aria-label="Ampliar GIF gg.gif"><img src="media/gg.gif" alt="gg.gif" width="240" height="160" loading="lazy" decoding="async"><span class="gif-tag">GIF</span></button></div></div></li><li class="msg" data-id="7"><span class="avatar" aria-hidden="true" data-uid="u1" data-st="on" style="--h: 283;" data-av="bagre-rei"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#av-bagre-rei"></use></svg></span><div class="msg-body"><p class="msg-head"><b class="msg-name">Player4</b><time datetime="2026-12-04T04:04:11.484Z" title="04/12/2026, 01:04:11">hoje 01:04</time></p><p class="msg-text">entrando no canal, segura a fase aí</p></div></li></ol>
+        </div>
+        <form id="chatForm" class="composer">
+          <div id="replyBar" class="reply-bar" hidden="">
+            <span>Respondendo a <b id="replyName"></b></span>
+            <button id="replyX" class="icon-btn" type="button" aria-label="Cancelar resposta"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
+          </div>
+          <div id="attach" class="attach" hidden=""></div>
+          <div class="composer-row">
+            <button id="fileBtn" class="icon-btn composer-file" type="button" aria-label="Enviar imagem, GIF ou vídeo" title="Enviar imagem, GIF ou vídeo (até 25 MB). Também dá para colar ou arrastar."><svg class="ic" aria-hidden="true"><use href="#i-image"></use></svg></button>
+            <input id="fileInput" type="file" accept="image/png,image/jpeg,image/gif,image/webp,video/mp4,video/webm,video/quicktime" multiple="" hidden="" style="">
+            <label class="sr-only" for="chatInput">Mensagem</label>
+            <input id="chatInput" class="field field-sm composer-input" type="text" maxlength="2000" autocomplete="off" placeholder="Conversar em #chat" style="">
+            <button class="icon-btn icon-btn-accent" type="submit" aria-label="Enviar mensagem"><svg class="ic" aria-hidden="true"><use href="#i-send"></use></svg></button>
+          </div>
+          <p id="typing" class="typing" aria-live="polite"></p>
+        <ul id="djSug" class="dj-sug" hidden="" aria-label="Comandos do Bagre DJ"></ul></form>
+        
+        
+        <div id="msgMenu" class="msg-menu" role="menu" aria-label="Ações da mensagem" hidden="">
+          <div class="menu-emojis" role="group" aria-label="Reagir rápido"></div>
+          <button type="button" role="menuitem" data-act="react"><svg class="ic" aria-hidden="true"><use href="#i-smile"></use></svg>Reagir</button>
+          <button type="button" role="menuitem" data-act="reply"><svg class="ic" aria-hidden="true"><use href="#i-reply"></use></svg>Responder</button>
+          <button type="button" role="menuitem" class="js-own" data-act="edit"><svg class="ic" aria-hidden="true"><use href="#i-pencil"></use></svg>Editar mensagem</button>
+          <button type="button" role="menuitem" data-act="copy"><svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg>Copiar texto</button>
+          <button type="button" role="menuitem" class="js-own menu-del" data-act="del"><svg class="ic" aria-hidden="true"><use href="#i-trash"></use></svg>Apagar mensagem</button>
+        </div>
+        <div id="reactPop" class="react-pop" role="dialog" aria-label="Escolher reação" hidden=""></div>
+        <div class="drop" aria-hidden="true"><p>Solte para enviar em #chat</p></div>
+      <div id="msgTools" class="msg-tools" role="toolbar" aria-label="Ações da mensagem" hidden="">
+          <button class="icon-btn" type="button" data-act="react" aria-label="Reagir" title="Reagir"><svg class="ic" aria-hidden="true"><use href="#i-smile"></use></svg></button>
+          <button class="icon-btn" type="button" data-act="reply" aria-label="Responder" title="Responder"><svg class="ic" aria-hidden="true"><use href="#i-reply"></use></svg></button>
+          <button class="icon-btn js-own" type="button" data-act="edit" aria-label="Editar" title="Editar"><svg class="ic" aria-hidden="true"><use href="#i-pencil"></use></svg></button>
+          <button class="icon-btn" type="button" data-act="copy" aria-label="Copiar texto" title="Copiar texto"><svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg></button>
+          <button class="icon-btn js-own tool-del" type="button" data-act="del" aria-label="Apagar" title="Apagar (Shift+clique apaga sem perguntar)"><svg class="ic" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+        </div></section>
+    </div>
+  </section>
+</div>
+
+
+<dialog id="nameDlg" class="dlg" aria-labelledby="nameTitle">
+  <form id="nameForm" class="dlg-body" novalidate="">
+    <div class="dlg-head">
+      <h2 id="nameTitle">Bem-vindo ao BAGRENATION</h2>
+    </div>
+    <div class="who-row">
+      <div>
+        <span class="field-label" aria-hidden="true">Avatar</span>
+        <button id="homeAvatar" class="avatar avatar-lg avatar-btn js-avatar" type="button" aria-label="Escolher avatar" style="--h: 280;">P</button>
+      </div>
+      <div class="who-name">
+        <label class="field-label" for="homeName">Nome</label>
+        <input id="homeName" class="field" type="text" maxlength="24" autocomplete="nickname" spellcheck="false" placeholder="Como te chamam?" style="">
+      </div>
+    </div>
+    <button class="btn btn-primary btn-lg btn-block" type="submit"><span class="lbl">Entrar</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+  </form>
+</dialog>
+
+
+<dialog id="viewDlg" class="dlg dlg-view" aria-label="Imagem">
+  <button class="icon-btn js-close view-close" type="button" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
+  <img id="viewImg" alt="">
+  <a id="viewOpen" class="linkish view-open" href="#" target="_blank" rel="noopener">abrir original</a>
+</dialog>
+
+
+<dialog id="avatarDlg" class="dlg" aria-labelledby="avatarTitle">
+  <div class="dlg-body">
+    <div class="dlg-head">
+      <h2 id="avatarTitle">Avatar</h2>
+      <button class="icon-btn js-close" type="button" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="av-up"><button id="avUp" class="btn" type="button">Enviar imagem</button><span class="muted">PNG, JPG, WEBP ou GIF, até 5 MB</span></div>
+    <input id="avFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden="" style="">
+    <div id="cropBox" class="crop" hidden="">
+      <div class="crop-stage"><canvas id="cropCv" width="220" height="220"></canvas><img id="cropGif" alt="" hidden=""></div>
+      <input id="cropZoom" type="range" min="1" max="4" step="0.01" value="1" aria-label="Zoom" style="">
+      <p id="cropHint" class="muted"></p>
+      <div class="crop-act"><button id="cropNo" class="btn" type="button">Cancelar</button><button id="cropOk" class="btn btn-primary" type="button">Usar esta imagem</button></div>
+    </div>
+    <div id="avatarGrid" class="av-grid" role="group" aria-label="Avatares"><button type="button" class="avatar" aria-pressed="true" aria-label="Inicial do nome" title="inicial do nome" style="--h: 280;">P</button><button type="button" class="avatar" aria-pressed="false" aria-label="Avatar bagre" title="bagre" style="--h: 280;" data-av="bagre"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#av-bagre"></use></svg></button><button type="button" class="avatar" aria-pressed="false" aria-label="Avatar bagre dj" title="bagre dj" style="--h: 280;" data-av="bagre-dj"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#av-bagre-dj"></use></svg></button><button type="button" class="avatar" aria-pressed="false" aria-label="Avatar bagre rei" title="bagre rei" style="--h: 280;" data-av="bagre-rei"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#av-bagre-rei"></use></svg></button><button type="button" class="avatar" aria-pressed="false" aria-label="Avatar bagre toxico" title="bagre toxico" style="--h: 280;" data-av="bagre-toxico"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#av-bagre-toxico"></use></svg></button></div>
+  </div>
+</dialog>
+
+
+
+<dialog id="profDlg" class="dlg prof" aria-labelledby="pfName">
+  <div class="pf-banner" id="pfBanner" aria-hidden="true"></div>
+  <button class="icon-btn js-close pf-x" type="button" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
+  <div class="pf-body">
+    <button id="pfAv" class="avatar pf-av" type="button" aria-label="Ampliar a foto"></button>
+    <h2 id="pfName"></h2>
+    <p id="pfSt" class="pf-st"><i id="pfDot" class="pf-dot"></i><span id="pfStTx"></span></p>
+    <section class="pf-sec">
+      <h3>Sobre mim</h3>
+      <p id="pfBio" class="pf-bio"></p>
+      <div id="pfBioEdit" hidden="">
+        <textarea id="pfBioIn" maxlength="190" rows="3" placeholder="Conte um pouco sobre você" aria-label="Sobre mim" style=""></textarea>
+        <div class="pf-row"><span id="pfBioN" class="muted">0/190</span><button id="pfBioSave" class="btn" type="button">Salvar</button></div>
+      </div>
+    </section>
+    <section class="pf-sec"><h3>Membro desde</h3><p id="pfSince" class="pf-bio"></p></section>
+    <section id="pfNoteSec" class="pf-sec">
+      <h3>Nota <span class="muted">só você vê · fica neste aparelho</span></h3>
+      <textarea id="pfNote" maxlength="200" rows="2" placeholder="Clique para adicionar uma nota" aria-label="Nota privada" style=""></textarea>
+    </section>
+    <label id="pfVol" class="um-row" hidden=""><span>Volume da voz <output id="pfVolOut">100%</output></span><input id="pfVolIn" type="range" min="0" max="2" step="0.01" value="1" style=""></label>
+    <div class="pf-act"><button id="pfMsg" class="btn btn-primary" type="button">Mensagem</button></div>
+  </div>
+</dialog>
+<dialog id="zoomDlg" class="dlg dlg-zoom" aria-label="Foto ampliada">
+  <button class="icon-btn js-close view-close" type="button" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
+  <div id="zoomAv" class="avatar" role="img"></div>
+</dialog>
+
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+
+
+<div id="userMenu" class="msg-menu user-menu" role="dialog" aria-labelledby="umName" hidden="">
+  <div class="um-head"><span id="umAvatar" class="avatar" aria-hidden="true"></span><b id="umName"></b></div>
+  <label class="um-row"><span>Volume da voz <output id="umVOut">100%</output></span><input id="umV" type="range" min="0" max="2" step="0.01" value="1" style=""></label>
+  <label class="um-row"><span>Volume da tela <output id="umSOut">100%</output></span><input id="umS" type="range" min="0" max="2" step="0.01" value="1" style=""></label>
+  <label class="check um-check"><input id="umMute" type="checkbox" style=""><span class="switch" aria-hidden="true"></span>Silenciar só para mim</label>
+  <p class="um-foot"><span>Só neste aparelho</span><button id="umReset" class="linkish" type="button">Voltar a 100%</button></p>
+</div>
+
+
+<dialog id="chanDlg" class="dlg" aria-labelledby="chanTitle">
+  <form id="chanForm" class="dlg-body" novalidate="">
+    <div class="dlg-head">
+      <h2 id="chanTitle">Criar canal</h2>
+      <button class="icon-btn js-close" type="button" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <div id="chanKinds" class="chan-kinds" role="radiogroup" aria-label="Tipo de canal">
+      <label class="chan-kind"><input type="radio" name="kind" value="text" checked="" style=""><svg class="ic" aria-hidden="true"><use href="#i-hash"></use></svg><span><b>Texto</b><small>Mensagens, imagens, GIFs e vídeos</small></span></label>
+      <label class="chan-kind"><input type="radio" name="kind" value="voice" style=""><svg class="ic" aria-hidden="true"><use href="#i-vol"></use></svg><span><b>Voz</b><small>Conversar e compartilhar a tela</small></span></label>
+    </div>
+    <div>
+      <label class="field-label" for="chanName">Nome do canal</label>
+      <div class="chan-field"><svg class="ic" aria-hidden="true"><use id="chanNameIcon" href="#i-hash"></use></svg><input id="chanName" class="field" type="text" maxlength="32" autocomplete="off" spellcheck="false" placeholder="novo-canal" style=""></div>
+    </div>
+    <div class="dlg-actions chan-actions">
+      <button id="chanDel" class="btn btn-quiet chan-del" type="button" hidden="">Apagar canal</button>
+      <button class="btn btn-quiet js-close" type="button">Cancelar</button>
+      <button id="chanOk" class="btn btn-primary" type="submit">Criar canal</button>
+    </div>
+  </form>
+</dialog>
+
+
+
+<dialog id="delDlg" class="dlg" aria-labelledby="delTitle">
+  <form method="dialog" class="dlg-body">
+    <header class="dlg-head">
+      <h2 id="delTitle">Apagar mensagem</h2>
+    </header>
+    <p class="del-q">Tem certeza? Some para todo mundo e não dá para desfazer.</p>
+    <ol id="delPrev" class="del-prev chat-log"></ol>
+    <div class="dlg-actions">
+      <button class="btn btn-quiet" type="submit" value="no">Cancelar</button>
+      <button id="delOk" class="btn btn-danger" type="submit" value="yes">Apagar</button>
+    </div>
+  </form>
+</dialog>
+
+
+<dialog id="camDlg" class="dlg" aria-labelledby="camTitle">
+  <form method="dialog" class="dlg-body">
+    <header class="dlg-head">
+      <h2 id="camTitle">Ligar a câmera?</h2>
+    </header>
+    <p class="dlg-text">O BAGRENATION vai usar a sua webcam. Só quem está no mesmo canal de voz vê você, e o mesmo botão desliga na hora.</p>
+    <div class="dlg-actions">
+      <button class="btn btn-quiet" type="submit" value="no">Agora não</button>
+      <button class="btn btn-primary" type="submit" value="yes">Ligar a câmera</button>
+    </div>
+  </form>
+</dialog>
+
+
+
+
+
+
+
+
+<template id="personTpl">
+  <li>
+    <span class="avatar" aria-hidden="true"></span>
+    <span class="who"><span class="nm"></span><span class="sub"></span></span>
+    <span class="st">
+      <svg class="ic st-mic" role="img" aria-label="microfone mudo"><use href="#i-mic-off"></use></svg>
+      <svg class="ic st-deaf" role="img" aria-label="som desligado"><use href="#i-headset-off"></use></svg>
+      <svg class="ic st-cam" role="img" aria-label="câmera ligada"><use href="#i-cam"></use></svg>
+      <span class="pill-live">ao vivo</span>
+    </span>
+    <button class="wbtn btn" type="button" hidden="">Parar de assistir</button>
+    <input class="pvol" type="range" min="0" max="2" step="0.01" value="1">
+  </li>
+</template>
+<template id="vcardTpl">
+  <li class="vcard">
+    <span class="avatar avatar-xl" aria-hidden="true"></span>
+    <span class="vname"></span>
+    <svg class="ic st-mic" role="img" aria-label="microfone mudo"><use href="#i-mic-off"></use></svg>
+    <button class="btn vwatch" type="button" hidden="">Ao vivo · Assistir</button>
+  </li>
+</template>
+
+
+<template id="camTpl">
+  <li class="cam">
+    <video playsinline="" autoplay="" muted=""></video>
+    <span class="avatar" aria-hidden="true"></span>
+    <span class="cam-say"></span>
+    <span class="cam-tag"><svg class="ic st-mic" role="img" aria-label="microfone mudo"><use href="#i-mic-off"></use></svg><span class="cam-name"></span></span>
+    <button class="icon-btn js-full" type="button"><svg class="ic" aria-hidden="true"><use href="#i-full"></use></svg></button>
+  </li>
+</template>
+<template id="tileTpl">
+  <article class="tile">
+    <div class="tile-video">
+      <video playsinline="" autoplay=""></video>
+      <div class="tile-top">
+        <div class="tile-tag"><span class="avatar avatar-xs" aria-hidden="true"></span><span class="tile-name"></span><span class="pill-live">ao vivo</span></div>
+      </div>
+      <button class="unblock btn btn-primary" type="button" hidden="">
+        <svg class="ic" aria-hidden="true"><use href="#i-vol"></use></svg>
+        Ativar o som
+      </button>
+      <p class="tile-wait" hidden=""><span class="spinner" aria-hidden="true"></span>Reconectando a transmissão…</p>
+      <div class="tile-bar">
+        <div class="vol">
+          <button class="icon-btn js-mute" type="button" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-vol"></use></svg></button>
+          <input class="js-vol" type="range" min="0" max="2" step="0.01" value="1">
+        </div>
+        <button class="icon-btn js-preview" type="button" aria-pressed="true" hidden=""><svg class="ic" aria-hidden="true"><use href="#i-eye"></use></svg></button>
+        <span class="tile-stats" aria-live="off"></span>
+        <div class="tile-actions">
+          <button class="btn js-unwatch" type="button" aria-label="Parar de assistir"><svg class="ic" aria-hidden="true"><use href="#i-eye"></use><path d="M4 20 20 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"></path></svg><span class="lbl">Parar de assistir</span></button>
+          <button class="icon-btn js-focus" type="button" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-focus"></use></svg></button>
+          <button class="icon-btn js-pip" type="button"><svg class="ic" aria-hidden="true"><use href="#i-pip"></use></svg></button>
+          <button class="icon-btn js-full" type="button"><svg class="ic" aria-hidden="true"><use href="#i-full"></use></svg></button>
+        </div>
+      </div>
+    </div>
+  </article>
+</template>
+
+<noscript><p class="noscript">O BAGRENATION precisa de JavaScript para conectar as pessoas da sala.</p></noscript>
+
+
+
+<audio autoplay=""></audio><audio autoplay=""></audio><audio autoplay=""></audio><link rel="stylesheet" href="demo.css?v=s2569">
+<script src="demo.js?v=s2569" defer></script>
+</body></html>
