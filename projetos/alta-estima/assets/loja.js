@@ -112,11 +112,20 @@ function foto(p,alt,largura){
 
 /* ---------- sacola ---------- */
 var KEY='ae-sacola-v2';
-var bag=(store.get(KEY)||[]).filter(function(i){return i&&i.sku&&i.q>0});
+/* a sacola guardada no aparelho pode ter sido mexida (DevTools): so entra item com codigo valido e quantidade inteira de 1 a MAXQ */
+var RE_SKU=/^[A-Za-z0-9._-]{3,30}$/;
+function limpaSacola(l){return (Array.isArray(l)?l:[]).filter(function(i){return i&&typeof i.sku==='string'&&RE_SKU.test(i.sku)&&Number.isInteger(i.q)&&i.q>=1}).map(function(i){i.q=Math.min(i.q,MAXQ);i.nome=String(i.nome||'').slice(0,120);i.variacao=String(i.variacao||'').slice(0,60);return i})}
+var bag=limpaSacola(store.get(KEY));
 function item(sku){for(var i=0;i<bag.length;i++)if(bag[i].sku===sku)return bag[i]}
 function qty(sku){var i=item(sku);return i?i.q:0}
 function totalItems(){return bag.reduce(function(s,i){return s+i.q},0)}
-function subtotal(){return bag.reduce(function(s,i){return s+i.preco*i.q},0)}
+/* preco SEMPRE do catalogo carregado (Worker ou copia do site), nunca o guardado no aparelho; sem catalogo = a confirmar */
+function precoDe(i){var p=CAT.porSku[i.sku];return p&&Number.isInteger(p.preco)&&p.preco>0?p.preco:null}
+function semPreco(){return bag.some(function(i){return precoDe(i)===null})}
+function subtotal(){return bag.reduce(function(s,i){return s+(precoDe(i)||0)*i.q},0)}
+function dinheiro(c){return c===null?'a confirmar':money(c)}
+/* so abre pagamento do Mercado Pago (https), nunca outro endereco que venha na resposta */
+function linkPagamentoOk(u){return /^https:\/\/([a-z0-9-]+\.)*mercadopago\.com(\.br)?\//i.test(String(u||''))}
 function guardaDe(p){return {sku:p.sku,nome:p.nome,variacao:p.variacao||'',preco:p.preco,foto:p.foto,categoria:p.categoria||''}}
 function setQty(p,q){
   var i=item(p.sku);
@@ -239,7 +248,7 @@ function openBag(v){
   requestAnimationFrame(function(){scrim.classList.add('show');drawer.classList.add('show')});
   document.body.style.overflow='hidden';
   setTimeout(function(){$('.x',drawer).focus()},50);
-  if(API){carregarCatalogo(true).then(function(){atualizaSacola();paint()});}
+  if(API||!CAT.pronto){carregarCatalogo(!!API).then(function(){atualizaSacola();paint()});}
 }
 function closeBag(){
   if(!drawer||drawer.hidden)return;
@@ -286,13 +295,14 @@ function lista(body,foot){
     var p=CAT.porSku[it.sku];
     var li=el('li',{class:'r-item'});
     if(it.sku!==justAdded)li.style.animation='none';
-    var nm=it.nome+(it.variacao?' · '+it.variacao:'');
+    var nm=(p||it).nome+((p||it).variacao?' · '+(p||it).variacao:'');
     li.innerHTML='<div class="r-row"><span class="r-img"></span><span class="r-txt"><span class="r-name"></span><br><span class="r-cat"></span></span><span class="r-q"></span></div>'+
       '<div class="r-ctrl"><span class="step"><button type="button" aria-label="Tirar um">−</button><output aria-live="polite"></output><button type="button" aria-label="Pôr mais um">+</button></span><button type="button" class="r-del">Remover</button></div>';
     $('.r-name',li).textContent=nm;
-    $('.r-cat',li).textContent=money(it.preco)+(it.q>1?' cada':'');
+    var pc=precoDe(it);
+    $('.r-cat',li).textContent=pc===null?'preço a confirmar':money(pc)+(it.q>1?' cada':'');
     if(it.foto){$('.r-img',li).appendChild(foto(p||it,'',160)).classList.add('on')}else $('.r-img',li).hidden=true;
-    $('.r-q',li).textContent=money(it.preco*it.q);
+    $('.r-q',li).textContent=pc===null?it.q+'×':money(pc*it.q);
     $('output',li).textContent=it.q;
     var aviso=it.sumiu?'Este produto saiu da loja online.':falta(it)?'Esgotado agora. Tire da sacola para continuar.':it.antes?'O preço mudou de '+money(it.antes)+' para '+money(it.preco)+'.':'';
     if(aviso)li.insertBefore(el('p',{class:'r-aviso',role:'alert',text:aviso}),$('.r-ctrl',li));
@@ -306,7 +316,7 @@ function lista(body,foot){
   r.appendChild(ul);
   var n=totalItems();
   var tot=el('div',{class:'r-total'});
-  tot.innerHTML='<span>'+n+(n===1?' item':' itens')+'</span><span>'+money(subtotal())+'</span>';
+  tot.innerHTML='<span>'+n+(n===1?' item':' itens')+'</span><span>'+(semPreco()?'a confirmar':money(subtotal()))+'</span>';
   r.appendChild(tot);
   r.appendChild(el('p',{class:'r-foot',html:'Frete e total aparecem no passo seguinte.<br>O preço final é o do dia em que você paga.'}));
   var lim=el('div',{class:'r-limpar'});
@@ -337,8 +347,8 @@ function lista(body,foot){
 }
 function msgZap(){
   var l=['Olá! Quero fazer um pedido pelo site da Alta Estima:',''];
-  bag.forEach(function(i){l.push('• '+i.q+'x '+i.nome+(i.variacao?' ('+i.variacao+')':''))});
-  l.push('','Pode confirmar preço e estoque?');return l.join('\n');
+  bag.forEach(function(i){var p=CAT.porSku[i.sku]||i;l.push('• '+i.q+'x '+p.nome+(p.variacao?' ('+p.variacao+')':'')+' [cód. '+i.sku+']')});
+  l.push('','O preço final e o estoque são conferidos pela loja antes de fechar o pedido.','Pode confirmar preço e estoque?');return l.join('\n');
 }
 function focusAfter(sku,i){var f=$$('.r-item',drawer);var b;f.forEach(function(li){if(li._sku===sku)b=li});var s=$$('.step button',drawer)[i];s&&s.focus()}
 
@@ -441,7 +451,7 @@ function passoReceber(body,foot){
   }
   function totais(){
     var t=$('.foot-total',foot);if(!t)return;
-    t.innerHTML='<span>Subtotal</span><b>'+money(subtotal())+'</b>'+(DADOS.modo==='entrega'?'<span>Entrega</span><b>'+(!emGV(DADOS.cidade)?'só em Governador Valadares':bairroDaTabela(DADOS.bairro)?money(frete()):DADOS.bairro.trim().length>1?'a combinar':'escolha o bairro')+'</b>':'');
+    t.innerHTML='<span>Subtotal</span><b>'+(semPreco()?'a confirmar':money(subtotal()))+'</b>'+(DADOS.modo==='entrega'?'<span>Entrega</span><b>'+(!emGV(DADOS.cidade)?'só em Governador Valadares':bairroDaTabela(DADOS.bairro)?money(frete()):DADOS.bairro.trim().length>1?'a combinar':'escolha o bairro')+'</b>':'');
   }
   function rodape(){ // monta uma vez: refazer o rodapé a cada digitação engole o toque no botão
     foot.innerHTML='';
@@ -508,16 +518,17 @@ function motivoBloqueio(){
   if(!API)return 'A loja online ainda não está aberta para pagamento. Peça pelo WhatsApp.';
   if(!EMPRESA_OK)return 'Pagamento bloqueado: faltam os dados da empresa (razão social, CNPJ, e-mail e telefone) em assets/config.js.';
   if(!CAT.ok)return 'A loja online está indisponível agora. Tente de novo em instantes ou peça pelo WhatsApp.';
+  if(semPreco())return 'Algum item está sem preço agora. Volte à sacola ou peça pelo WhatsApp.';
   return '';
 }
 function passoPagar(body,foot){
   var f=el('div',{class:'form'});
   var l=DADOS.modo==='retirada'?loja(DADOS.filial):null;
-  var linhas=bag.map(function(i){return '<li><span>'+i.q+'× '+esc(i.nome)+(i.variacao?' · '+esc(i.variacao):'')+'</span><b>'+money(i.preco*i.q)+'</b></li>'}).join('');
+  var linhas=bag.map(function(i){return '<li><span>'+i.q+'× '+esc(i.nome)+(i.variacao?' · '+esc(i.variacao):'')+'</span><b>'+dinheiro(precoDe(i)===null?null:precoDe(i)*i.q)+'</b></li>'}).join('');
   f.innerHTML=passos(3)+
     '<section class="resumo" aria-labelledby="t-res"><h3 id="t-res">Resumo da compra</h3><ul class="res-itens">'+linhas+'</ul>'+
-    '<dl class="res-tot"><div><dt>Subtotal</dt><dd>'+money(subtotal())+'</dd></div>'+(DADOS.modo==='entrega'?'<div><dt>Entrega em Governador Valadares</dt><dd>'+(bairroDaTabela(DADOS.bairro)?money(frete()):'a combinar pelo WhatsApp')+'</dd></div>':'')+
-    '<div class="forte"><dt>Total</dt><dd>'+money(total())+'</dd></div></dl>'+
+    '<dl class="res-tot"><div><dt>Subtotal</dt><dd>'+(semPreco()?'a confirmar':money(subtotal()))+'</dd></div>'+(DADOS.modo==='entrega'?'<div><dt>Entrega em Governador Valadares</dt><dd>'+(bairroDaTabela(DADOS.bairro)?money(frete()):'a combinar pelo WhatsApp')+'</dd></div>':'')+
+    '<div class="forte"><dt>Total</dt><dd>'+(semPreco()?'a confirmar':money(total()))+'</dd></div></dl>'+
     '<p class="res-rec"><b>'+(l?'Retirada na '+esc(l.nome):'Entrega em casa')+'</b><br>'+(l?esc(l.end)+' · '+esc(l.hora):esc(DADOS.endereco)+(DADOS.ref?' ('+esc(DADOS.ref)+')':'')+', '+esc(DADOS.bairro))+'</p>'+
     '<p class="res-cl"><b>Desistência:</b> você pode desistir da compra em até <b>7 dias</b> depois de receber, pela página do pedido, e o valor é devolvido. <a href="'+ROOT+'trocas/" target="_blank" rel="noopener">Trocas e arrependimento</a>.</p></section>'+
     '<fieldset><legend>Como quer pagar</legend><div class="opts">'+
@@ -530,7 +541,7 @@ function passoPagar(body,foot){
   f.addEventListener('change',function(e){if(e.target.name==='meio'){DADOS.meio=e.target.value;saveDados()}});
   foot.innerHTML='';
   var bloq=motivoBloqueio();
-  var pagar=el('button',{class:'btn block pagar',type:'button',text:'Pagar '+money(total())});
+  var pagar=el('button',{class:'btn block pagar',type:'button',text:semPreco()?'Pagar':'Pagar '+money(total())});
   pagar.disabled=!!bloq||busy;
   pagar.onclick=function(){criarPedido(pagar)};
   foot.appendChild(pagar);
@@ -549,7 +560,7 @@ function criarPedido(btn){
   else{corpo.bairro=DADOS.bairro;corpo.endereco=DADOS.endereco+(DADOS.ref?' ('+DADOS.ref+')':'')+(DADOS.cep?' - CEP '+DADOS.cep:'')}
   post('/pedidos',corpo).then(function(r){
     var j=r.j||{};
-    if(r.st===200&&j.init_point&&j.token){
+    if(r.st===200&&linkPagamentoOk(j.init_point)&&/^[0-9a-f]{32}$/.test(String(j.token))){
       var lista=store.get('ae-pedidos')||[];
       lista.unshift({token:j.token,id:j.pedido_id,total:j.total_cent,criado:new Date().toISOString()});
       store.set('ae-pedidos',lista.slice(0,20));
@@ -820,7 +831,7 @@ function paginaPedido(){
     var podeDesistir=['pago','separando','pronto_retirada','saiu_entrega','entregue'].indexOf(p.status)>-1;
     raiz.innerHTML=
       '<div class="ped-topo"><span class="kicker">Pedido'+(salvo&&salvo.id?' '+esc(codigo(salvo.id)):'')+'</span><h1 class="display">'+esc(info[0])+'</h1><p class="lead">'+esc(info[1])+'</p></div>'+
-      (pend?'<div class="ped-pend" role="status"><b>Tempo para pagar: <span id="cron">--:--</span></b><p>Seus itens estão reservados até lá. Se fechou a janela de pagamento, você pode voltar.</p><a class="btn" href="'+esc(p.init_point||'#')+'"'+(p.init_point?'':' aria-disabled="true"')+'>Pagar de novo</a></div>':'')+
+      (pend?'<div class="ped-pend" role="status"><b>Tempo para pagar: <span id="cron">--:--</span></b><p>Seus itens estão reservados até lá. Se fechou a janela de pagamento, você pode voltar.</p><a class="btn" href="'+esc(linkPagamentoOk(p.init_point)?p.init_point:'#')+'"'+(linkPagamentoOk(p.init_point)?'':' aria-disabled="true"')+'>Pagar de novo</a></div>':'')+
       linha+
       '<section class="resumo" aria-labelledby="t-r"><h2 id="t-r">Resumo</h2><ul class="res-itens">'+linhas+'</ul><dl class="res-tot"><div class="forte"><dt>Total</dt><dd>'+money(p.total_cent)+'</dd></div></dl>'+
       '<p class="res-rec"><b>'+(p.modo==='entrega'?'Entrega em casa':'Retirada na '+esc(l?l.nome:p.filial))+'</b>'+(p.modo==='retirada'&&l?'<br>'+esc(l.end)+' · '+esc(l.hora):'')+'</p>'+
